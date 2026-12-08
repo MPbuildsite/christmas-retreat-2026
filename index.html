@@ -59,6 +59,14 @@
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <span class="font-semibold">Arnold, CA • Dec 24–27, 2026 • 11:00 AM – 4:00 PM • 5 Families</span>
       <div class="flex items-center gap-2">
+        <a
+          href="https://docs.google.com/spreadsheets/d/1y7pkhn2VGQ7qx0muM09VzwVzAP9_dIzmcaYColark3Y/edit?gid=1634336628#gid=1634336628"
+          target="_blank"
+          rel="noopener"
+          class="px-3 py-1 rounded-full bg-champagne-tint text-espresso font-bold border border-champagne/50"
+        >
+          Meals & Groceries Sheet ↗
+        </a>
         <button type="button" id="btn-snow" class="px-3 py-1 rounded-full bg-evergreen-deep border border-champagne/40 cursor-pointer">
           Snow: <strong id="snow-label" class="text-champagne-light">On</strong>
         </button>
@@ -173,13 +181,13 @@
             <span class="text-xs font-bold text-evergreen mt-3 inline-block">Open Itinerary & Snow →</span>
           </button>
           <button type="button" data-nav="food" class="festive-card-crimson rounded-3xl p-5 text-left hover:border-evergreen transition cursor-pointer">
-            <h3 class="font-serif text-xl font-bold text-cranberry">Food, Groceries & Gear</h3>
-            <p class="text-xs text-pineink/80 mt-1">Meal rotation across all 5 families, grocery checklist, and supplies.</p>
+            <h3 class="font-serif text-xl font-bold text-cranberry">Food, Groceries & Sign-Up Sheet</h3>
+            <p class="text-xs text-pineink/80 mt-1">Each family prepares a meal for everyone, plus shared grocery & sign-up sheet.</p>
             <span class="text-xs font-bold text-evergreen mt-3 inline-block">Open Food & Packing →</span>
           </button>
           <button type="button" data-nav="celebrations" class="festive-card rounded-3xl p-5 text-left hover:border-cranberry transition cursor-pointer">
             <h3 class="font-serif text-xl font-bold text-evergreen">Celebrations & Splitwise</h3>
-            <p class="text-xs text-evergreen-soft mt-1">White Elephant ($25 limit), shared photo album, and expense split.</p>
+            <p class="text-xs text-evergreen-soft mt-1">White Elephant ($25 limit), kids' gifts, matching PJs & expense split.</p>
             <span class="text-xs font-bold text-cranberry mt-3 inline-block">Open Celebrations →</span>
           </button>
         </div>
@@ -233,13 +241,39 @@
 
     <!-- 4. FOOD & PACKING -->
     <section id="page-food" class="subpage hidden space-y-6">
-      <div class="banner-grad text-parchment rounded-3xl p-6">
-        <h2 class="font-serif text-3xl font-bold">Food, Groceries & Packing</h2>
-        <p class="text-xs sm:text-sm text-champagne-light mt-1">5-Family meal rotation & shared grocery checklist</p>
+      <div class="banner-grad text-parchment rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-serif text-3xl font-bold">Food, Groceries & Sign-Up Sheet</h2>
+          <p class="text-xs sm:text-sm text-champagne-light mt-1">Plan: each family prepares a meal for everyone • Dec 24–27, 2026 • 11:00 AM – 4:00 PM</p>
+        </div>
+        <a
+          href="https://docs.google.com/spreadsheets/d/1y7pkhn2VGQ7qx0muM09VzwVzAP9_dIzmcaYColark3Y/edit?gid=1634336628#gid=1634336628"
+          target="_blank"
+          rel="noopener"
+          class="px-4 py-2.5 rounded-xl bg-champagne text-espresso font-bold text-xs sm:text-sm hover:bg-champagne-light transition shrink-0 text-center"
+        >
+          Open Meals & Groceries Sheet ↗
+        </a>
       </div>
+
+      <div class="festive-card rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+        <div>
+          <p class="font-bold text-evergreen">Shared Sign-Up Sheet (Meals & Groceries)</p>
+          <p class="text-xs text-evergreen-soft">Each family prepares a meal for everyone—use the Google Sheet to coordinate meal slots and grocery sign-ups.</p>
+        </div>
+        <a
+          href="https://docs.google.com/spreadsheets/d/1y7pkhn2VGQ7qx0muM09VzwVzAP9_dIzmcaYColark3Y/edit?gid=1634336628#gid=1634336628"
+          target="_blank"
+          rel="noopener"
+          class="px-3.5 py-2 rounded-xl bg-evergreen text-parchment font-bold text-xs hover:bg-evergreen-mid transition"
+        >
+          Trip_planning_2026 Sheet ↗
+        </a>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 festive-card rounded-3xl p-6 space-y-3">
-          <h3 class="font-serif text-2xl font-bold text-evergreen">Meal Rotation</h3>
+          <h3 class="font-serif text-2xl font-bold text-evergreen">Meal Rotation (Each Family Prepares for Everyone)</h3>
           <div id="meal-list" class="space-y-2.5"></div>
         </div>
         <div class="lg:col-span-5 festive-card-crimson rounded-3xl p-6 space-y-3">
@@ -257,14 +291,28 @@
     <section id="page-celebrations" class="subpage hidden space-y-6">
       <div class="banner-grad text-parchment rounded-3xl p-6">
         <h2 class="font-serif text-3xl font-bold">Celebrations, Splitwise & Photos</h2>
-        <p class="text-xs sm:text-sm text-champagne-light mt-1">White Elephant ($25 limit) & 5-family expense split</p>
+        <p class="text-xs sm:text-sm text-champagne-light mt-1">Dec 24–27, 2026 • 11:00 AM – 4:00 PM • Holiday traditions & expense split</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="festive-card-crimson rounded-3xl p-6 space-y-3 text-xs sm:text-sm">
           <h3 class="font-serif text-2xl font-bold text-cranberry">Holiday Celebrations</h3>
-          <p><strong>White Elephant:</strong> $25 limit, max 2 steals per gift, frozen on the 3rd steal.</p>
-          <p><strong>Schedule:</strong> Dec 24–27, 2026 • 11:00 AM – 4:00 PM daily gatherings, cocoa, games & tubing.</p>
+
+          <div class="p-3.5 rounded-2xl bg-white border border-parchment-border">
+            <p class="font-bold text-cranberry">🎁 White Elephant Gift Swap</p>
+            <p class="text-xs text-evergreen-soft mt-1">Each person brings 1 gift under $25.</p>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-white border border-parchment-border">
+            <p class="font-bold text-evergreen">🎄 Kids' Christmas Morning Gifts</p>
+            <p class="text-xs text-evergreen-soft mt-1">For kids, please bring your own wrapped gift to keep it under the tree for your own kid—kids will just open the gifts together on 25th morning.</p>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-white border border-parchment-border">
+            <p class="font-bold text-cranberry"> Pajamas & Christmas Eve Fun</p>
+            <p class="text-xs text-evergreen-soft mt-1">Please bring family matching PJs if you have for Xmas Eve fun.</p>
+          </div>
         </div>
+
         <div class="festive-card rounded-3xl p-6 space-y-3 text-xs sm:text-sm">
           <h3 class="font-serif text-2xl font-bold text-evergreen">5-Family Split Calculator</h3>
           <p><strong>Total:</strong> <span id="exp-total" class="font-bold text-evergreen">$0.00</span> • <strong>Per Family (÷5):</strong> <span id="exp-each" class="font-bold text-cranberry">$0.00</span></p>
@@ -299,7 +347,7 @@
   </div>
 
   <script>
-    const KEY = 'xmas_arnold_2026_clean_v1';
+    const KEY = 'xmas_arnold_2026_clean_v3';
     const DEFAULT_FAMILIES = [
       { name: 'Kashmira & Family', adults: 2, kids: 1 },
       { name: 'Jai & Family', adults: 2, kids: 1 },
@@ -325,10 +373,10 @@
         { id: '4', day: 'Dec 27', time: '11:00 AM – 4:00 PM', title: 'Final Day Hangout & Wrap-Up' }
       ],
       meals: [
-        { id: 'm1', slot: 'Dec 24 • 11:00 AM – 4:00 PM', famIdx: 0, menu: 'Winter soup, bread & pasta' },
-        { id: 'm2', slot: 'Dec 25 • 11:00 AM – 4:00 PM', famIdx: 1, menu: 'Holiday brunch & sides' },
-        { id: 'm3', slot: 'Dec 26 • 11:00 AM – 4:00 PM', famIdx: 2, menu: 'Chili, hot cocoa & snacks' },
-        { id: 'm4', slot: 'Dec 27 • 11:00 AM – 4:00 PM', famIdx: 3, menu: 'Brunch bites & pastries' }
+        { id: 'm1', slot: 'Dec 24 • 11:00 AM – 4:00 PM', famIdx: 0, menu: 'Meal for everyone — winter soup, bread & pasta' },
+        { id: 'm2', slot: 'Dec 25 • 11:00 AM – 4:00 PM', famIdx: 1, menu: 'Meal for everyone — holiday brunch & sides' },
+        { id: 'm3', slot: 'Dec 26 • 11:00 AM – 4:00 PM', famIdx: 2, menu: 'Meal for everyone — chili, hot cocoa & snacks' },
+        { id: 'm4', slot: 'Dec 27 • 11:00 AM – 4:00 PM', famIdx: 3, menu: 'Meal for everyone — brunch bites & pastries' }
       ],
       groceries: [
         { id: 'g1', name: 'Hot cocoa & marshmallows', done: false },
