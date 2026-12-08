@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 Christmas in the Mountains 2026 | Arnold, CA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              DEFAULT: '#1B110C',
+              warm: '#2A1A12',
+              light: '#3D271C'
+            },
+            evergreen: {
+              DEFAULT: '#143628',
+              deep: '#0B2017',
+              mid: '#1E4C39',
+              soft: '#2D634E'
+            },
+            cranberry: {
+              DEFAULT: '#9E2A2B',
+              bright: '#C03537',
+              dark: '#751B1C',
+              tint: '#FDF2F2'
+            },
+            parchment: {
+              DEFAULT: '#FAF5EB',
+              warm: '#F1E8D5',
+              card: '#FFFDF8',
+              border: '#E2D4B7'
+            },
+            champagne: {
+              DEFAULT: '#C9A24B',
+              light: '#E8CC82',
+              dark: '#967123',
+              tint: '#FBF4E4'
+            },
+            pineink: '#1C221E'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          },
+          boxShadow: {
+            festive: '0 14px 36px -10px rgba(27, 17, 12, 0.16)',
+            hearth: '0 0 40px rgba(251, 146, 60, 0.25)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F5EFE2;
+      color: #1C221E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-image:
+        radial-gradient(rgba(158, 42, 43, 0.06) 1px, transparent 1px),
+        radial-gradient(rgba(20, 54, 40, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    @keyframes twinkleGold {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px #FFE599); }
+      50% { opacity: 0.4; filter: drop-shadow(0 0 1px #C9A24B); }
+    }
+    @keyframes twinkleRed {
+      0%, 100% { opacity: 0.45; filter: drop-shadow(0 0 2px #C03537); }
+      50% { opacity: 1; filter: drop-shadow(0 0 8px #FF7A7C); }
+    }
+    .bulb-gold { animation: twinkleGold 2.4s infinite ease-in-out; }
+    .bulb-red { animation: twinkleRed 2.8s infinite ease-in-out; }
+    .bulb-green { animation: twinkleGold 3.1s infinite ease-in-out 0.8s; }
+
+    .page-view {
+      animation: pageReveal 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes pageReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes hearthWarmPulse {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 0.58; transform: scale(1.04); }
+    }
+    .hearth-photo-glow {
+      animation: hearthWarmPulse 3.6s infinite ease-in-out;
+    }
+
+    /* Christmas-styled cards and banners across every page */
+    .festive-card {
+      background: linear-gradient(180deg, #FFFDF8 0%, #FCF7EC 100%);
+      border: 1.5px solid #D9C398;
+      border-top: 4px solid #143628;
+      box-shadow: 0 12px 30px -10px rgba(20, 54, 40, 0.12);
+    }
+
+    .festive-card-crimson {
+      background: linear-gradient(180deg, #FFFDF9 0%, #FDF3F3 100%);
+      border: 1.5px solid #E3B7B7;
+      border-top: 4px solid #9E2A2B;
+      box-shadow: 0 12px 30px -10px rgba(158, 42, 43, 0.12);
+    }
+
+    .xmas-page-banner {
+      background: linear-gradient(125deg, #0B2017 0%, #143628 52%, #5E191A 100%);
+      border: 1.5px solid rgba(232, 204, 130, 0.55);
+      box-shadow: 0 14px 34px -10px rgba(11, 32, 23, 0.28);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cranberry/20 selection:text-espresso pb-24 md:pb-10">
+
+  <!-- Gentle Snowfall Overlay -->
+  <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Floating Toast Message Box -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-evergreen-deep text-parchment px-5 py-3.5 rounded-2xl shadow-2xl border border-champagne/70 flex items-center gap-3 max-w-sm">
+      <span id="toast-icon" class="text-champagne-light text-lg">🎄</span>
+      <p id="toast-msg" class="text-sm font-medium"></p>
+    </div>
+  </div>
+
+  <!-- Top Christmas Ribbon Strip -->
+  <div class="bg-cranberry-dark text-parchment text-xs py-2 px-4 border-b border-champagne/40 relative z-40">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-champagne-light">✦</span>
+        <span class="font-semibold">Arnold, California • Dec 24–27, 2026 • 5-Family Christmas Hub</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="toggleSnowfall()" class="px-3 py-1 rounded-full bg-evergreen-deep text-parchment border border-champagne/40 hover:border-champagne transition flex items-center gap-1.5 cursor-pointer">
+          <span>❄️ Snow: <strong id="snow-status" class="text-champagne-light">On</strong></span>
+        </button>
+        <button onclick="openSetupModal()" class="px-3 py-1 rounded-full bg-champagne text-espresso font-bold hover:bg-champagne-light transition flex items-center gap-1 cursor-pointer">
+          <span>✏️ Customize Trip</span>
+        </button>
+        <button onclick="openShareModal()" class="px-3 py-1 rounded-full bg-evergreen text-parchment border border-champagne/40 font-bold hover:bg-evergreen-mid transition flex items-center gap-1 cursor-pointer">
+          <span>🔗 Share / Export</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Twinkling Fairy Lights Garland SVG -->
+  <div class="w-full overflow-hidden bg-evergreen-deep h-7 relative z-30 border-b border-champagne/35" aria-hidden="true">
+    <svg class="w-full h-7" viewBox="0 0 1200 28" preserveAspectRatio="none">
+      <path d="M0,4 Q150,24 300,6 T600,6 T900,6 T1200,6" fill="none" stroke="#2D634E" stroke-width="2.5"/>
+      <path d="M0,4 Q150,24 300,6 T600,6 T900,6 T1200,6" fill="none" stroke="#C9A24B" stroke-width="0.8" stroke-dasharray="4 4"/>
+      <circle cx="75" cy="13" r="4" fill="#FFE599" class="bulb-gold"/>
+      <circle cx="150" cy="15" r="4" fill="#FF6B6B" class="bulb-red"/>
+      <circle cx="225" cy="12" r="4" fill="#6EE7B7" class="bulb-green"/>
+      <circle cx="375" cy="13" r="4" fill="#FF6B6B" class="bulb-red"/>
+      <circle cx="450" cy="15" r="4" fill="#FFE599" class="bulb-gold"/>
+      <circle cx="525" cy="12" r="4" fill="#6EE7B7" class="bulb-green"/>
+      <circle cx="675" cy="13" r="4" fill="#FFE599" class="bulb-gold"/>
+      <circle cx="750" cy="15" r="4" fill="#FF6B6B" class="bulb-red"/>
+      <circle cx="825" cy="12" r="4" fill="#6EE7B7" class="bulb-green"/>
+      <circle cx="975" cy="13" r="4" fill="#FF6B6B" class="bulb-red"/>
+      <circle cx="1050" cy="15" r="4" fill="#FFE599" class="bulb-gold"/>
+      <circle cx="1125" cy="12" r="4" fill="#6EE7B7" class="bulb-green"/>
+    </svg>
+  </div>
+
+  <!-- Main Header & Multi-Page Navigation -->
+  <header class="sticky top-0 z-30 bg-evergreen text-parchment border-b-2 border-champagne/60 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group cursor-pointer">
+        <div class="w-11 h-11 rounded-2xl bg-cranberry flex items-center justify-center shadow-sm border border-champagne/70 shrink-0 group-hover:scale-105 transition">
+          <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="21" r="12" stroke="#2D634E" stroke-width="5"/>
+            <circle cx="20" cy="21" r="12" stroke="#6EE7B7" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <circle cx="13" cy="13" r="2.2" fill="#FFE599"/>
+            <circle cx="27" cy="13" r="2.2" fill="#FFE599"/>
+            <circle cx="12" cy="25" r="2.2" fill="#FFE599"/>
+            <circle cx="28" cy="25" r="2.2" fill="#FFE599"/>
+            <path d="M16 9 L20 12 L24 9 L22 6 L20 9 L18 6 Z" fill="#E8CC82"/>
+            <path d="M17 12 L15 17 M23 12 L25 17" stroke="#E8CC82" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-serif font-bold text-xl sm:text-2xl text-parchment tracking-tight leading-none">Christmas in the Mountains</span>
+            <span class="px-2 py-0.5 rounded-full bg-champagne text-espresso font-bold text-[11px]">2026</span>
+          </div>
+          <p class="text-xs text-champagne-light font-medium mt-0.5">5-Family Holiday Retreat • Arnold, California</p>
+        </div>
+      </button>
+
+      <!-- Desktop Sub-Page Navigation Tabs -->
+      <nav aria-label="Primary Subpages" class="hidden md:flex items-center gap-1.5 bg-evergreen-deep p-1.5 rounded-2xl border border-champagne/40">
+        <button onclick="navigateTo('home')" data-page-tab="home" class="page-tab px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+          🎄 Home
+        </button>
+        <button onclick="navigateTo('cabin')" data-page-tab="cabin" class="page-tab px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+          🏡 Cabin & Travel
+        </button>
+        <button onclick="navigateTo('itinerary')" data-page-tab="itinerary" class="page-tab px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+          🛷 Itinerary & Snow
+        </button>
+        <button onclick="navigateTo('food')" data-page-tab="food" class="page-tab px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+          🍽️ Food & Packing
+        </button>
+        <button onclick="navigateTo('celebrations')" data-page-tab="celebrations" class="page-tab px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+          🎁 Celebrations & Photos
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav aria-label="Mobile Subpages" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-evergreen-deep/95 backdrop-blur-md border-t border-champagne/50 px-1 py-1.5 flex justify-around items-center">
+    <button onclick="navigateTo('home')" data-mobile-tab="home" class="mobile-tab flex flex-col items-center py-1 px-2.5 rounded-xl text-[10px] font-semibold">
+      <span class="text-base">🎄</span>
+      <span>Home</span>
+    </button>
+    <button onclick="navigateTo('cabin')" data-mobile-tab="cabin" class="mobile-tab flex flex-col items-center py-1 px-2.5 rounded-xl text-[10px] font-semibold">
+      <span class="text-base">🏡</span>
+      <span>Cabin</span>
+    </button>
+    <button onclick="navigateTo('itinerary')" data-mobile-tab="itinerary" class="mobile-tab flex flex-col items-center py-1 px-2.5 rounded-xl text-[10px] font-semibold">
+      <span class="text-base">🛷</span>
+      <span>Schedule</span>
+    </button>
+    <button onclick="navigateTo('food')" data-mobile-tab="food" class="mobile-tab flex flex-col items-center py-1 px-2.5 rounded-xl text-[10px] font-semibold">
+      <span class="text-base">🍽️</span>
+      <span>Meals</span>
+    </button>
+    <button onclick="navigateTo('celebrations')" data-mobile-tab="celebrations" class="mobile-tab flex flex-col items-center py-1 px-2.5 rounded-xl text-[10px] font-semibold">
+      <span class="text-base">🎁</span>
+      <span>Holiday</span>
+    </button>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MULTI-PAGE VIEWPORT                                                   -->
+  <!-- ===================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 pt-6 sm:pt-8">
+
+    <!-- =================================================================== -->
+    <!-- SUB-PAGE 1: HOME                                                    -->
+    <!-- =================================================================== -->
+    <section id="page-home" class="page-view space-y-7">
+      <!-- Layout Mode A: Full-Bleed Snowy Window Hero -->
+      <div id="hero-layout-overlay" class="rounded-3xl border-2 border-champagne/70 shadow-festive overflow-hidden relative bg-espresso text-parchment min-h-[430px] sm:min-h-[470px] flex items-end">
+        <img
+          id="hero-cover-photo"
+          src="image_bcfa3d.jpg"
+          onerror="this.onerror=null; this.src='https://placehold.co/1200x680/143628/E8CC82?text=Christmas+in+the+Mountains+2026';"
+          alt="Cozy snowy cabin window decorated with red bows, glowing lanterns, Christmas tree, and fireplace inside"
+          class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01] transition-transform duration-700"
+        />
+
+        <div class="absolute inset-0 bg-gradient-to-r from-evergreen-deep/90 via-espresso/60 to-transparent pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/90 via-transparent to-evergreen-deep/40 pointer-events-none"></div>
+        <div class="hearth-photo-glow absolute right-[28%] bottom-[18%] w-72 h-72 rounded-full bg-amber-400/25 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 w-full p-5 sm:p-8 lg:p-10">
+          <div class="max-w-2xl bg-evergreen-deep/75 backdrop-blur-md border border-champagne/55 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cranberry text-parchment text-xs font-bold tracking-wide shadow-sm border border-champagne/40">
+                ✨ Arnold, California | Dec 24–27 | 5 Families
+              </span>
+              <button onclick="openSetupModal()" class="text-[11px] font-semibold text-champagne-light hover:underline cursor-pointer">
+                🖼️ Change Photo / Layout
+              </button>
+            </div>
+
+            <div>
+              <p class="font-script text-3xl sm:text-4xl text-champagne-light mb-0.5">Fireside Gatherings & Snowy Pines</p>
+              <h1 class="font-serif text-3xl sm:text-5xl font-bold leading-[1.08] text-parchment">
+                Christmas in the <span class="text-champagne-light italic">Mountains</span> 2026
+              </h1>
+            </div>
+
+            <p class="text-parchment/90 text-xs sm:text-sm leading-relaxed">
+              Welcome to our 5-family holiday command center! Use the tabs above to explore cabin codes, Hwy 4 snow chain updates, our Dec 26 tubing plan, meal rotations, and shared holiday memories.
+            </p>
+
+            <div class="pt-1">
+              <p class="text-[11px] uppercase tracking-widest text-champagne-light font-bold mb-2">Countdown to Cabin Check-In (Dec 24 • 4:00 PM)</p>
+              <div class="grid grid-cols-4 gap-2.5 max-w-md text-center">
+                <div class="bg-cranberry-dark/90 border border-champagne/45 rounded-2xl py-2.5">
+                  <div id="cd-days" class="font-serif text-2xl sm:text-3xl font-bold text-champagne-light">--</div>
+                  <div class="text-[10px] uppercase tracking-wider text-parchment/80">Days</div>
+                </div>
+                <div class="bg-evergreen/90 border border-champagne/45 rounded-2xl py-2.5">
+                  <div id="cd-hours" class="font-serif text-2xl sm:text-3xl font-bold text-parchment">--</div>
+                  <div class="text-[10px] uppercase tracking-wider text-parchment/80">Hours</div>
+                </div>
+                <div class="bg-evergreen/90 border border-champagne/45 rounded-2xl py-2.5">
+                  <div id="cd-mins" class="font-serif text-2xl sm:text-3xl font-bold text-parchment">--</div>
+                  <div class="text-[10px] uppercase tracking-wider text-parchment/80">Mins</div>
+                </div>
+                <div class="bg-cranberry/90 border border-champagne/45 rounded-2xl py-2.5">
+                  <div id="cd-secs" class="font-serif text-2xl sm:text-3xl font-bold text-champagne-light">--</div>
+                  <div class="text-[10px] uppercase tracking-wider text-parchment/80">Secs</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout Mode B: Split Showcase Hero (Evergreen & Cranberry Left + Unobstructed Photo Right) -->
+      <div id="hero-layout-split" class="hidden rounded-3xl border-2 border-champagne/70 shadow-festive overflow-hidden xmas-page-banner text-parchment grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cranberry text-parchment text-xs font-bold border border-champagne/40">
+                🎄 Arnold, CA • Dec 24–27 • 5 Families
+              </span>
+              <button onclick="openSetupModal()" class="text-[11px] font-semibold text-champagne-light hover:underline cursor-pointer">
+                🖼️ Change Photo / Layout
+              </button>
+            </div>
+            <p class="font-script text-3xl sm:text-4xl text-champagne-light">Fireside Gatherings & Snowy Pines</p>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold leading-[1.08] text-parchment">
+              Christmas in the <span class="text-champagne-light italic">Mountains</span> 2026
+            </h1>
+            <p class="text-parchment/90 text-xs sm:text-sm leading-relaxed">
+              Every page is styled in festive evergreen, cranberry, and gold so our 5 families can check cabin details, snow chains, meals, and holiday celebrations in one spot.
+            </p>
+          </div>
+
+          <div>
+            <p class="text-[11px] uppercase tracking-widest text-champagne-light font-bold mb-2">Countdown to Cabin Check-In (Dec 24 • 4:00 PM)</p>
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div class="bg-cranberry-dark/90 border border-champagne/45 rounded-2xl py-2.5">
+                <div id="cd-split-days" class="font-serif text-2xl font-bold text-champagne-light">--</div>
+                <div class="text-[10px] uppercase tracking-wider text-parchment/80">Days</div>
+              </div>
+              <div class="bg-evergreen-deep/90 border border-champagne/45 rounded-2xl py-2.5">
+                <div id="cd-split-hours" class="font-serif text-2xl font-bold text-parchment">--</div>
+                <div class="text-[10px] uppercase tracking-wider text-parchment/80">Hours</div>
+              </div>
+              <div class="bg-evergreen-deep/90 border border-champagne/45 rounded-2xl py-2.5">
+                <div id="cd-split-mins" class="font-serif text-2xl font-bold text-parchment">--</div>
+                <div class="text-[10px] uppercase tracking-wider text-parchment/80">Mins</div>
+              </div>
+              <div class="bg-cranberry/90 border border-champagne/45 rounded-2xl py-2.5">
+                <div id="cd-split-secs" class="font-serif text-2xl font-bold text-champagne-light">--</div>
+                <div class="text-[10px] uppercase tracking-wider text-parchment/80">Secs</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 min-h-[300px] lg:min-h-[430px] relative border-t lg:border-t-0 lg:border-l border-champagne/50">
+          <img
+            id="hero-split-photo"
+            src="image_bcfa3d.jpg"
+            onerror="this.onerror=null; this.src='https://placehold.co/900x700/143628/E8CC82?text=Christmas+in+the+Mountains+2026';"
+            alt="Snowy cabin window scene with Christmas tree, red bows, and glowing lanterns"
+            class="w-full h-full object-cover object-center"
+          />
+        </div>
+      </div>
+
+      <!-- 5-Family Roster & Sub-Page Portal Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 festive-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-cranberry text-parchment text-[11px] font-bold uppercase tracking-wider">Our 5 Families</span>
+              <button onclick="openSetupModal()" class="text-xs font-bold text-evergreen hover:text-cranberry transition cursor-pointer">✏️ Edit Roster</button>
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-evergreen">Mountain Cabin Crew</h2>
+            <p id="roster-headcount-summary" class="text-xs text-evergreen-soft mt-1">9 Adults • 6 Kids • 15 Total Guests</p>
+
+            <div id="home-roster-list" class="mt-4 space-y-2.5"></div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-parchment-border flex items-center justify-between text-xs text-evergreen-soft">
+            <span>🌲 Arnold, CA (4,000 ft)</span>
+            <span class="font-bold text-cranberry">Dec 24–27, 2026</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button onclick="navigateTo('cabin')" class="festive-card rounded-3xl p-5 text-left hover:border-cranberry hover:-translate-y-0.5 transition group flex flex-col justify-between cursor-pointer">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-11 h-11 rounded-2xl bg-evergreen text-parchment text-2xl flex items-center justify-center border border-champagne/50">🏡</span>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-cranberry-tint text-cranberry border border-cranberry/25">Cabin & Hwy 4</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-evergreen group-hover:text-cranberry transition">Cabin & Travel Essentials</h3>
+              <p class="text-xs text-evergreen-soft mt-1.5 leading-relaxed">Arnold Airbnb address, smart lock code, Wi-Fi, Caltrans Hwy 4 road conditions, and R1/R2/R3 chain guide.</p>
+            </div>
+            <span class="text-xs font-bold text-cranberry mt-4 inline-flex items-center gap-1">Open Cabin & Travel →</span>
+          </button>
+
+          <button onclick="navigateTo('itinerary')" class="festive-card-crimson rounded-3xl p-5 text-left hover:border-evergreen hover:-translate-y-0.5 transition group flex flex-col justify-between cursor-pointer">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-11 h-11 rounded-2xl bg-cranberry text-parchment text-2xl flex items-center justify-center border border-champagne/50">🛷</span>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-evergreen/10 text-evergreen font-bold">Dec 24–27</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-cranberry group-hover:text-evergreen transition">Itinerary & Snow Adventure</h3>
+              <p class="text-xs text-pineink/80 mt-1.5 leading-relaxed">4-day schedule filter plus our Dec 26 Leland Snowplay / Bear Valley tubing adventure & gear list.</p>
+            </div>
+            <span class="text-xs font-bold text-evergreen mt-4 inline-flex items-center gap-1">Open Itinerary & Snow →</span>
+          </button>
+
+          <button onclick="navigateTo('food')" class="festive-card-crimson rounded-3xl p-5 text-left hover:border-evergreen hover:-translate-y-0.5 transition group flex flex-col justify-between cursor-pointer">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-11 h-11 rounded-2xl bg-cranberry text-parchment text-2xl flex items-center justify-center border border-champagne/50">🍽️</span>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-champagne-tint text-champagne-dark border border-champagne/40">Meals & Gear</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-cranberry group-hover:text-evergreen transition">Food, Groceries & Packing</h3>
+              <p class="text-xs text-pineink/80 mt-1.5 leading-relaxed">5-family meal rotation matrix, categorized grocery checklist, and common cabin gear tracker.</p>
+            </div>
+            <span class="text-xs font-bold text-evergreen mt-4 inline-flex items-center gap-1">Open Food & Packing →</span>
+          </button>
+
+          <button onclick="navigateTo('celebrations')" class="festive-card rounded-3xl p-5 text-left hover:border-cranberry hover:-translate-y-0.5 transition group flex flex-col justify-between cursor-pointer">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-11 h-11 rounded-2xl bg-evergreen text-parchment text-2xl flex items-center justify-center border border-champagne/50">🎁</span>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-cranberry-tint text-cranberry border border-cranberry/25">Holiday Hub</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-evergreen group-hover:text-cranberry transition">Celebrations, Splitwise & Photos</h3>
+              <p class="text-xs text-evergreen-soft mt-1.5 leading-relaxed">White Elephant ($25 limit) rules, Santa morning plan, Shared Google Photos, and 5-family expense splitter.</p>
+            </div>
+            <span class="text-xs font-bold text-cranberry mt-4 inline-flex items-center gap-1">Open Celebrations & Photos →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SUB-PAGE 2: CABIN & TRAVEL ESSENTIALS                               -->
+    <!-- =================================================================== -->
+    <section id="page-cabin" class="page-view hidden space-y-6">
+      <div class="xmas-page-banner text-parchment rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-cranberry text-parchment text-[11px] font-bold uppercase tracking-widest border border-champagne/40">Sub-Page 2 of 5 • Lodging & Hwy 4</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">🏡 Our Airbnb & Winter Travel</h2>
+          <p class="text-sm text-champagne-light/90 mt-1">Cabin address, smart lock & Wi-Fi codes, live Caltrans Hwy 4 road status, and car readiness checklist.</p>
+        </div>
+        <button onclick="openSetupModal()" class="px-4 py-2.5 rounded-xl bg-champagne text-espresso font-bold text-xs sm:text-sm hover:bg-champagne-light transition shrink-0 cursor-pointer">
+          ✏️ Update Cabin Info
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 festive-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <div class="flex items-center justify-between border-b border-parchment-border pb-4">
+              <div class="flex items-center gap-3">
+                <span class="w-12 h-12 rounded-2xl bg-evergreen text-parchment text-2xl flex items-center justify-center border border-champagne/50">🏔️</span>
+                <div>
+                  <h3 id="display-cabin-name" class="font-serif text-2xl font-bold text-evergreen">Pinecrest Timber Lodge</h3>
+                  <p class="text-xs text-cranberry font-semibold">Arnold, Calaveras County, CA</p>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <a id="airbnb-link-btn" href="#" onclick="handleExternalLink(event, 'airbnbUrl', 'Airbnb Listing')" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-cranberry text-parchment font-bold text-xs hover:bg-cranberry-bright transition">
+                  Airbnb ↗
+                </a>
+                <a id="maps-link-btn" href="https://maps.google.com/?q=Arnold,CA" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-evergreen text-parchment font-bold text-xs hover:bg-evergreen-mid transition">
+                  Maps ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="bg-parchment rounded-2xl p-4 border border-parchment-border">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-champagne-dark">Cabin Street Address</span>
+              <p id="display-address" class="font-bold text-evergreen text-base mt-1">1420 Ponderosa Ridge Rd, Arnold, CA 95223</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-cranberry-tint rounded-2xl p-4 border border-cranberry/25">
+                <span class="text-[11px] font-bold uppercase text-cranberry">Check-In</span>
+                <p id="display-checkin" class="font-bold text-evergreen text-sm sm:text-base mt-1">Dec 24 • 4:00 PM</p>
+              </div>
+              <div class="bg-evergreen/5 rounded-2xl p-4 border border-evergreen/20">
+                <span class="text-[11px] font-bold uppercase text-evergreen">Check-Out</span>
+                <p id="display-checkout" class="font-bold text-evergreen text-sm sm:text-base mt-1">Dec 27 • 11:00 AM</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-champagne-tint/90 rounded-2xl p-4 border border-champagne/50 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="text-[11px] font-bold uppercase text-champagne-dark">📶 Wi-Fi Network & Pass</span>
+                  <p id="display-wifi" class="font-semibold text-evergreen text-xs sm:text-sm truncate mt-0.5">PonderosaGuest / Snow2026!</p>
+                </div>
+                <button onclick="copyField('display-wifi')" class="px-2.5 py-1.5 rounded-lg bg-evergreen text-parchment text-xs font-bold hover:bg-evergreen-mid shrink-0 cursor-pointer">Copy</button>
+              </div>
+
+              <div class="bg-champagne-tint/90 rounded-2xl p-4 border border-champagne/50 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="text-[11px] font-bold uppercase text-champagne-dark">🔑 Smart Lock Code</span>
+                  <p id="display-doorcode" class="font-mono font-bold text-cranberry text-sm truncate mt-0.5">#2426 (Front Door)</p>
+                </div>
+                <button onclick="copyField('display-doorcode')" class="px-2.5 py-1.5 rounded-lg bg-cranberry text-parchment text-xs font-bold hover:bg-cranberry-bright shrink-0 cursor-pointer">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-evergreen text-parchment rounded-2xl p-4 border border-champagne/40 text-xs space-y-1.5">
+            <p class="font-bold text-champagne-light">🌲 Cabin Arrival & Parking Notes:</p>
+            <p>• Driveway fits up to 5 SUVs neatly—leave room for county snowplows along the road.</p>
+            <p>• Remove snowy boots in the mudroom rack before stepping onto hardwood floors.</p>
+            <p>• Re-latch the cedar hot tub cover after evening soaks.</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 festive-card-crimson rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="border-b border-cranberry/15 pb-4 flex items-center gap-3">
+              <span class="w-12 h-12 rounded-2xl bg-cranberry text-parchment text-2xl flex items-center justify-center border border-champagne/50">🌨️</span>
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-cranberry">Hwy 4 Winter Travel Essentials</h3>
+                <p class="text-xs text-evergreen font-medium">Live Caltrans road conditions, NOAA forecast & chain rules</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-white hover:bg-champagne-tint border border-parchment-border hover:border-champagne transition group">
+                <div class="flex items-center justify-between">
+                  <span class="text-2xl">🛣️</span>
+                  <span class="text-xs font-bold text-cranberry group-hover:translate-x-0.5 transition">QuickMap ↗</span>
+                </div>
+                <h4 class="font-bold text-evergreen text-sm mt-2">Caltrans Hwy 4 Live Map</h4>
+                <p class="text-xs text-evergreen-soft mt-0.5">Chain checkpoints & closures</p>
+              </a>
+
+              <a href="https://forecast.weather.gov/MapClick.php?CityName=Arnold&state=CA" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-white hover:bg-champagne-tint border border-parchment-border hover:border-champagne transition group">
+                <div class="flex items-center justify-between">
+                  <span class="text-2xl">🌡️</span>
+                  <span class="text-xs font-bold text-cranberry group-hover:translate-x-0.5 transition">NOAA Live ↗</span>
+                </div>
+                <h4 class="font-bold text-evergreen text-sm mt-2">Arnold 7-Day Forecast</h4>
+                <p class="text-xs text-evergreen-soft mt-0.5">Snowfall & overnight temps</p>
+              </a>
+            </div>
+
+            <div class="bg-cranberry-dark text-parchment border border-champagne/45 rounded-2xl p-4 space-y-2">
+              <h4 class="font-bold text-champagne-light text-xs uppercase tracking-wider">⛓️ California Chain Control Quick Reference</h4>
+              <div class="text-xs space-y-1.5">
+                <p><strong class="text-champagne-light">R1:</strong> Chains required except snow-tread tires on drive axle (AWD/4WD with snow tires exempt).</p>
+                <p><strong class="text-champagne-light">R2:</strong> Chains required on most vehicles except 4WD/AWD with snow tires on ALL four wheels (must still carry chains).</p>
+                <p><strong class="text-parchment underline">R3:</strong> Chains required on ALL vehicles—no exceptions.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-parchment-border">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-evergreen uppercase tracking-wider">🚗 Vehicle Readiness Check</span>
+              <span id="car-check-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-cranberry-tint text-cranberry">0 / 4 Checked</span>
+            </div>
+            <div id="car-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SUB-PAGE 3: ITINERARY & SNOW ADVENTURE                              -->
+    <!-- =================================================================== -->
+    <section id="page-itinerary" class="page-view hidden space-y-6">
+      <div class="xmas-page-banner text-parchment rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-evergreen-deep text-champagne-light text-[11px] font-bold uppercase tracking-widest border border-champagne/40">Sub-Page 3 of 5 • Dec 24–27 Schedule</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">🛷 Trip Itinerary & Snow Adventure</h2>
+          <p class="text-sm text-champagne-light/90 mt-1">Filter day-by-day plans, add custom group events, and review our Dec 26 snow tubing spotlight.</p>
+        </div>
+        <button onclick="filterItinerary('Dec 26')" class="px-4 py-2.5 rounded-xl bg-cranberry text-parchment border border-champagne/40 font-bold text-xs sm:text-sm hover:bg-cranberry-bright transition shrink-0 cursor-pointer">
+          ❄️ Jump to Dec 26 Snow Day
+        </button>
+      </div>
+
+      <div class="festive-card-crimson rounded-3xl p-6 sm:p-7 border-2 border-champagne/70 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cranberry text-parchment text-xs font-bold border border-champagne/40">
+            🛷 Featured Event • Saturday, Dec 26
+          </span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-evergreen">Sierra Snow Tubing & Family Snow Play</h3>
+          <p class="text-sm text-pineink leading-relaxed">
+            Shortlisted options along Highway 4 include <strong>Leland Snowplay</strong> (classic tubing & sledding hill) and <strong>Bear Valley / nearby snow play areas</strong>. Book morning tubing slots early so everyone has dry clothes and hot cocoa back at the cabin by afternoon.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs">
+            <span class="px-3 py-1.5 rounded-xl bg-evergreen text-parchment font-semibold">🧤 Waterproof gloves & snow pants</span>
+            <span class="px-3 py-1.5 rounded-xl bg-cranberry text-parchment font-semibold">🕶️ Goggles or sunglasses</span>
+            <span class="px-3 py-1.5 rounded-xl bg-champagne text-espresso font-bold">🧦 2x spare wool socks per kid</span>
+          </div>
+        </div>
+        <div class="lg:col-span-5 bg-evergreen text-parchment rounded-2xl p-5 space-y-3 border border-champagne/50">
+          <p class="text-xs uppercase tracking-widest text-champagne-light font-bold">Snow Day Game Plan</p>
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between border-b border-champagne/25 pb-1.5">
+              <span class="text-champagne-light font-semibold">9:00 AM</span>
+              <span class="font-bold">Big cabin breakfast & gear-up</span>
+            </div>
+            <div class="flex justify-between border-b border-champagne/25 pb-1.5">
+              <span class="text-champagne-light font-semibold">10:30 AM</span>
+              <span class="font-bold">Snow tubing & sledding session</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-champagne-light font-semibold">2:30 PM</span>
+              <span class="font-bold">Hot chocolate, board games & fireside</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="festive-card rounded-3xl p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2" id="itinerary-filters">
+            <button onclick="filterItinerary('ALL')" data-day-filter="ALL" class="day-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">All Days</button>
+            <button onclick="filterItinerary('Dec 24')" data-day-filter="Dec 24" class="day-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Dec 24 (Thu)</button>
+            <button onclick="filterItinerary('Dec 25')" data-day-filter="Dec 25" class="day-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Dec 25 (Fri)</button>
+            <button onclick="filterItinerary('Dec 26')" data-day-filter="Dec 26" class="day-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Dec 26 (Sat)</button>
+            <button onclick="filterItinerary('Dec 27')" data-day-filter="Dec 27" class="day-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Dec 27 (Sun)</button>
+          </div>
+        </div>
+
+        <form onsubmit="addItineraryItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-parchment p-3.5 rounded-2xl border border-parchment-border">
+          <select id="itin-day" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs font-bold text-evergreen">
+            <option value="Dec 24">Dec 24</option>
+            <option value="Dec 25">Dec 25</option>
+            <option value="Dec 26">Dec 26</option>
+            <option value="Dec 27">Dec 27</option>
+          </select>
+          <input id="itin-time" type="text" placeholder="Time (e.g. 5:30 PM)" required class="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs text-pineink" />
+          <input id="itin-title" type="text" placeholder="Activity title..." required class="sm:col-span-4 px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs text-pineink" />
+          <input id="itin-notes" type="text" placeholder="Lead / notes (optional)" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs text-pineink" />
+          <button type="submit" class="sm:col-span-2 px-3 py-2 rounded-xl bg-cranberry text-parchment font-bold text-xs hover:bg-cranberry-bright transition cursor-pointer">
+            + Add
+          </button>
+        </form>
+
+        <div id="itinerary-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SUB-PAGE 4: FOOD & PACKING                                          -->
+    <!-- =================================================================== -->
+    <section id="page-food" class="page-view hidden space-y-6">
+      <div class="xmas-page-banner text-parchment rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-cranberry text-parchment text-[11px] font-bold uppercase tracking-widest border border-champagne/40">Sub-Page 4 of 5 • Meals, Groceries & Gear</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">🍽️ Meal Planning, Groceries & Supplies</h2>
+          <p class="text-sm text-champagne-light/90 mt-1">Coordinate family meal slots, check off shared groceries, and assign common cabin supplies.</p>
+        </div>
+        <div class="flex gap-1.5 bg-evergreen-deep p-1.5 rounded-2xl border border-champagne/40 shrink-0">
+          <button onclick="switchFoodTab('meals')" data-food-tab="meals" class="food-tab px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">🍽️ Meals</button>
+          <button onclick="switchFoodTab('groceries')" data-food-tab="groceries" class="food-tab px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">🛒 Groceries</button>
+          <button onclick="switchFoodTab('supplies')" data-food-tab="supplies" class="food-tab px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">📦 Supplies</button>
+        </div>
+      </div>
+
+      <div id="food-panel-meals" class="festive-card rounded-3xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-evergreen">5-Family Meal Rotation</h3>
+            <p class="text-xs text-evergreen-soft">Assign each family a lead slot and menu notes—changes save automatically.</p>
+          </div>
+          <span id="meal-guest-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-cranberry text-parchment border border-champagne/40">15 Guests Planned</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b-2 border-champagne/50 bg-parchment text-evergreen">
+                <th class="py-3 px-3 font-bold rounded-tl-xl">Day & Meal</th>
+                <th class="py-3 px-3 font-bold">Lead Family</th>
+                <th class="py-3 px-3 font-bold rounded-tr-xl">Menu & Highlights</th>
+              </tr>
+            </thead>
+            <tbody id="meal-table-body" class="divide-y divide-parchment-border"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="food-panel-groceries" class="festive-card-crimson rounded-3xl p-6 space-y-4 hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-cranberry">Shared Grocery Tracker</h3>
+            <p id="grocery-progress-text" class="text-xs text-evergreen font-semibold">0 of 0 items checked off</p>
+          </div>
+        </div>
+
+        <form onsubmit="addGroceryItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-white p-3.5 rounded-2xl border border-parchment-border">
+          <input id="groc-name" type="text" placeholder="Item (e.g. Hot cocoa mix, milk, fruit)..." required class="sm:col-span-5 px-3 py-2 rounded-xl bg-parchment border border-parchment-border text-xs text-pineink" />
+          <select id="groc-category" class="sm:col-span-3 px-3 py-2 rounded-xl bg-parchment border border-parchment-border text-xs font-bold text-evergreen">
+            <option value="Breakfast & Coffee">Breakfast & Coffee</option>
+            <option value="Snacks & Kids">Snacks & Kids</option>
+            <option value="Dinner & Drinks">Dinner & Drinks</option>
+            <option value="Pantry & Staples">Pantry & Staples</option>
+          </select>
+          <select id="groc-owner" class="sm:col-span-2 px-3 py-2 rounded-xl bg-parchment border border-parchment-border text-xs font-bold text-evergreen"></select>
+          <button type="submit" class="sm:col-span-2 px-3 py-2 rounded-xl bg-cranberry text-parchment font-bold text-xs hover:bg-cranberry-bright transition cursor-pointer">+ Add</button>
+        </form>
+
+        <div id="grocery-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <div id="food-panel-supplies" class="festive-card rounded-3xl p-6 space-y-4 hidden">
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-evergreen">Common Cabin Supplies</h3>
+          <p class="text-xs text-evergreen-soft">Shared household items divided across the 5 families so we don't bring five of everything.</p>
+        </div>
+
+        <form onsubmit="addSupplyItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-parchment p-3.5 rounded-2xl border border-parchment-border">
+          <input id="supp-name" type="text" placeholder="Supply (e.g. Board games, paper towels, first aid)..." required class="sm:col-span-7 px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs text-pineink" />
+          <select id="supp-owner" class="sm:col-span-3 px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs font-bold text-evergreen"></select>
+          <button type="submit" class="sm:col-span-2 px-3 py-2 rounded-xl bg-evergreen text-parchment font-bold text-xs hover:bg-evergreen-mid transition cursor-pointer">+ Add</button>
+        </form>
+
+        <div id="supplies-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SUB-PAGE 5: CELEBRATIONS, SPLITWISE & PHOTOS                        -->
+    <!-- =================================================================== -->
+    <section id="page-celebrations" class="page-view hidden space-y-6">
+      <div class="xmas-page-banner text-parchment rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-cranberry text-parchment text-[11px] font-bold uppercase tracking-widest border border-champagne/40">Sub-Page 5 of 5 • Festivities, Money & Memories</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">🎁 Celebrations, Splitwise & Photos</h2>
+          <p class="text-sm text-champagne-light/90 mt-1">Holiday gift exchange rules, shared Google Photos hub, and 5-family expense calculator.</p>
+        </div>
+        <button onclick="openSetupModal()" class="px-4 py-2.5 rounded-xl bg-champagne text-espresso font-bold text-xs sm:text-sm hover:bg-champagne-light transition shrink-0 cursor-pointer">
+          🔗 Edit Links
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="festive-card-crimson rounded-3xl p-6 space-y-4">
+            <div class="flex items-center gap-3 border-b border-cranberry/15 pb-3">
+              <span class="w-12 h-12 rounded-2xl bg-cranberry text-parchment text-2xl flex items-center justify-center border border-champagne/50">🎄</span>
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-cranberry">Christmas Celebrations</h3>
+                <p class="text-xs text-evergreen font-medium">Gifts, games & holiday traditions</p>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm text-pineink">
+              <div class="p-3.5 rounded-2xl bg-white border border-parchment-border">
+                <p class="font-bold text-cranberry">🎁 White Elephant Gift Swap ($25 Limit)</p>
+                <p class="text-xs text-evergreen-soft mt-1">1 wrapped gift per adult/couple; max 2 steals per gift; freeze on the 3rd steal. Fun, cozy, and festive!</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white border border-parchment-border">
+                <p class="font-bold text-evergreen">🧦 Christmas Eve & Christmas Morning</p>
+                <p class="text-xs text-evergreen-soft mt-1">Holiday movie & cocoa night on Dec 24, followed by kids' stocking/gift morning and brunch on Dec 25.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white border border-parchment-border">
+                <p class="font-bold text-cranberry">🎲 Fireside Games & Trivia</p>
+                <p class="text-xs text-evergreen-soft mt-1">Holiday trivia, charades, and card games after dinner while snow falls outside.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="festive-card rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-cranberry">📸 Memories</span>
+              <h3 class="font-serif text-2xl font-bold text-evergreen">Shared Photo Album</h3>
+              <p class="text-xs text-evergreen-soft">Upload cabin candids, tubing runs, and Christmas morning snapshots for all 5 families.</p>
+            </div>
+            <a id="photos-link-btn" href="#" onclick="handleExternalLink(event, 'photosUrl', 'Shared Google Photos Album')" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-evergreen text-parchment border border-champagne/40 font-bold text-xs hover:bg-evergreen-mid transition shrink-0 text-center">
+              Open Album ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 festive-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-parchment-border pb-3">
+              <div class="flex items-center gap-3">
+                <span class="w-12 h-12 rounded-2xl bg-evergreen text-parchment text-2xl flex items-center justify-center border border-champagne/50">💰</span>
+                <div>
+                  <h3 class="font-serif text-2xl font-bold text-evergreen">Expenses & Splitwise</h3>
+                  <p class="text-xs text-evergreen-soft">Quick 5-family estimator + Splitwise group link</p>
+                </div>
+              </div>
+              <a id="splitwise-link-btn" href="#" onclick="handleExternalLink(event, 'splitwiseUrl', 'Splitwise Group')" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-cranberry text-parchment font-bold text-xs hover:bg-cranberry-bright transition">
+                Splitwise ↗
+              </a>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 bg-parchment p-4 rounded-2xl border border-champagne/50">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-evergreen font-bold">Estimated Total</div>
+                <div id="exp-total-display" class="font-serif text-2xl sm:text-3xl font-bold text-evergreen mt-0.5">$0</div>
+              </div>
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-cranberry font-bold">Equal Share (÷ 5 Families)</div>
+                <div id="exp-per-family-display" class="font-serif text-2xl sm:text-3xl font-bold text-cranberry mt-0.5">$0.00</div>
+              </div>
+            </div>
+
+            <form onsubmit="addExpenseItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-parchment p-3 rounded-2xl border border-parchment-border">
+              <input id="exp-desc" type="text" placeholder="Expense (e.g. Cabin rental, groceries)..." required class="sm:col-span-5 px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs text-pineink" />
+              <input id="exp-amount" type="number" step="0.01" min="0" placeholder="$ Amount" required class="sm:col-span-3 px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs text-pineink" />
+              <select id="exp-payer" class="sm:col-span-2 px-2.5 py-2 rounded-xl bg-white border border-parchment-border text-xs font-bold text-evergreen"></select>
+              <button type="submit" class="sm:col-span-2 px-3 py-2 rounded-xl bg-cranberry text-parchment font-bold text-xs hover:bg-cranberry-bright transition cursor-pointer">+ Add</button>
+            </form>
+
+            <div id="expense-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+          </div>
+
+          <p class="text-[11px] text-evergreen-soft">Tip: Log final itemized receipts in Splitwise so uneven family shares or reimbursements stay crystal clear.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: CUSTOMIZE TRIP DETAILS, LAYOUT & COVER PHOTO                 -->
+  <!-- ===================================================================== -->
+  <div id="setup-modal" class="fixed inset-0 z-50 hidden bg-espresso/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-parchment-card border-2 border-champagne/70 rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl my-8 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-parchment-border pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-cranberry">Trip & Layout Configuration</span>
+          <h3 class="font-serif text-2xl font-bold text-evergreen">Customize Hero Layout, Photo, Links & 5 Families</h3>
+        </div>
+        <button onclick="closeSetupModal()" class="w-9 h-9 rounded-full bg-parchment hover:bg-parchment-warm text-evergreen font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div class="bg-parchment p-4 rounded-2xl border border-parchment-border space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="font-bold text-evergreen block mb-1">✨ Main Hero Layout Style</label>
+              <select id="setup-hero-layout" class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs font-bold text-evergreen">
+                <option value="overlay">Full-Bleed Photo + Festive Card Overlay</option>
+                <option value="split">Split Showcase (Festive Banner Left + Photo Right)</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-bold text-evergreen block mb-1">🖼️ Upload Custom Cover Image</label>
+              <input id="setup-photo-file" type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="text-xs text-pineink file:mr-2 file:px-3 py-1.5 file:rounded-xl file:border-0 file:bg-evergreen file:text-parchment file:font-bold file:cursor-pointer" />
+            </div>
+          </div>
+          <button type="button" onclick="resetCoverPhoto()" class="px-3 py-1.5 rounded-xl bg-white border border-parchment-border font-bold text-evergreen hover:border-champagne cursor-pointer">
+            Reset Default Snowy Window Photo
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold text-evergreen block mb-1">Cabin / Airbnb Name</label>
+            <input id="setup-cabin-name" type="text" class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-border" />
+          </div>
+          <div>
+            <label class="font-bold text-evergreen block mb-1">Cabin Street Address</label>
+            <input id="setup-address" type="text" class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-border" />
+          </div>
+          <div>
+            <label class="font-bold text-evergreen block mb-1">Check-In</label>
+            <input id="setup-checkin" type="text" class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-border" />
+          </div>
+          <div>
+            <label class="font-bold text-evergreen block mb-1">Check-Out</label>
+            <input id="setup-checkout" type="text" class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-border" />
+          </div>
+          <div>
+            <label class="font-bold text-evergreen block mb-1">Wi-Fi Network & Password</label>
+            <input id="setup-wifi" type="text" class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-border" />
+          </div>
+          <div>
+            <label class="font-bold text-evergreen block mb-1">Smart Lock / Door Code</label>
+            <input id="setup-doorcode" type="text" class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-border" />
+          </div>
+          <div>
+            <label class="font-bold text-evergreen block mb-1">Airbnb Listing URL</label>
+            <input id="setup-airbnb-url" type="url" placeholder="https://www.airbnb.com/rooms/..." class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-border" />
+          </div>
+          <div>
+            <label class="font-bold text-evergreen block mb-1">Splitwise Group URL</label>
+            <input id="setup-splitwise-url" type="url" placeholder="https://secure.splitwise.com/..." class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-border" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="font-bold text-evergreen block mb-1">Shared Google Photos Album URL</label>
+            <input id="setup-photos-url" type="url" placeholder="https://photos.app.goo.gl/..." class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-border" />
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-parchment-border">
+          <label class="font-bold text-evergreen block">👨‍👩‍👧‍👦 5 Families (Name, Adults, Kids)</label>
+          <div id="setup-families-container" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-3 border-t border-parchment-border">
+        <button onclick="closeSetupModal()" class="px-4 py-2 rounded-xl bg-parchment text-evergreen font-bold text-xs cursor-pointer">Cancel</button>
+        <button onclick="saveSetupModal()" class="px-5 py-2 rounded-xl bg-cranberry text-parchment font-bold text-xs hover:bg-cranberry-bright transition cursor-pointer">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: SHARE FOR TRIAL, JSON BACKUP & GOOGLE SITES EXPORT           -->
+  <!-- ===================================================================== -->
+  <div id="share-modal" class="fixed inset-0 z-50 hidden bg-espresso/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-parchment-card border-2 border-champagne/70 rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl my-8 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-parchment-border pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-cranberry">Share, Backup & Quick Update</span>
+          <h3 class="font-serif text-2xl font-bold text-evergreen">Share Summary or Export/Import Trip JSON</h3>
+        </div>
+        <button onclick="closeShareModal()" class="w-9 h-9 rounded-full bg-parchment hover:bg-parchment-warm text-evergreen font-bold cursor-pointer">✕</button>
+      </div>
+
+      <p class="text-xs text-pineink leading-relaxed">
+        Copy the summary below for WhatsApp / group chat, or export/import your trip JSON file to transfer updates across devices without editing HTML code.
+      </p>
+
+      <textarea id="share-summary-box" rows="8" readonly class="w-full p-3.5 rounded-2xl bg-parchment border border-parchment-border text-xs font-mono text-pineink"></textarea>
+
+      <div class="bg-parchment p-3.5 rounded-2xl border border-parchment-border flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-bold text-evergreen">📦 Trip Data File (.json):</span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="exportTripJson()" class="px-3 py-1.5 rounded-xl bg-evergreen text-parchment font-bold text-xs hover:bg-evergreen-mid cursor-pointer">
+            ⬇️ Export JSON
+          </button>
+          <label class="px-3 py-1.5 rounded-xl bg-champagne text-espresso font-bold text-xs hover:bg-champagne-light cursor-pointer">
+            ⬆️ Import JSON
+            <input type="file" accept="application/json,.json" onchange="importTripJson(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center gap-2 pt-2">
+        <button onclick="resetAllDemoData()" class="px-3.5 py-2 rounded-xl bg-cranberry-tint text-cranberry font-bold text-xs hover:bg-cranberry/15 cursor-pointer">
+          Reset Default Data
+        </button>
+        <div class="flex gap-2">
+          <button onclick="closeShareModal()" class="px-4 py-2 rounded-xl bg-parchment text-evergreen font-bold text-xs cursor-pointer">Close</button>
+          <button onclick="copyShareSummary()" class="px-4 py-2 rounded-xl bg-evergreen text-parchment font-bold text-xs hover:bg-evergreen-mid cursor-pointer">
+            📋 Copy Summary
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_COVER_IMAGE = 'image_bcfa3d.jpg';
+    const STORAGE_KEY = 'xmas_arnold_2026_state_v6';
+
+    const DEFAULT_STATE = {
+      activePage: 'home',
+      activeFoodTab: 'meals',
+      activeDayFilter: 'ALL',
+      heroLayout: 'overlay',
+      snowEnabled: true,
+      coverPhoto: DEFAULT_COVER_IMAGE,
+      cabinName: 'Pinecrest Timber Lodge',
+      address: '1420 Ponderosa Ridge Rd, Arnold, CA 95223',
+      checkin: 'Dec 24 • 4:00 PM',
+      checkout: 'Dec 27 • 11:00 AM',
+      wifi: 'PonderosaGuest / Snow2026!',
+      doorcode: '#2426 (Front Door)',
+      airbnbUrl: '',
+      splitwiseUrl: '',
+      photosUrl: '',
+      families: [
+        { name: 'Kashmira & Family', adults: 2, kids: 1 },
+        { name: 'Jai & Family', adults: 2, kids: 1 },
+        { name: 'Mrunmayee & Family', adults: 2, kids: 1 },
+        { name: 'Shrutika & Family', adults: 1, kids: 2 },
+        { name: 'Sayli & Family', adults: 2, kids: 1 }
+      ],
+      carChecks: [
+        { id: 'c1', label: 'Chains / snow socks packed', done: false },
+        { id: 'c2', label: 'Tire tread & pressure checked', done: false },
+        { id: 'c3', label: 'Windshield washer & scraper ready', done: false },
+        { id: 'c4', label: 'Flashlight, blanket & snacks in trunk', done: false }
+      ],
+      itinerary: [
+        { id: 'i1', day: 'Dec 24', time: '4:00 PM', title: 'Cabin Check-In & Hot Cocoa Welcome', notes: 'Unpack bags, settle kids, cozy fire' },
+        { id: 'i2', day: 'Dec 24', time: '7:00 PM', title: 'Christmas Eve Welcome Dinner & Lights', notes: 'Fireplace evening & holiday music' },
+        { id: 'i3', day: 'Dec 25', time: '9:30 AM', title: 'Christmas Morning & Brunch', notes: 'Stockings, gifts & festive feast' },
+        { id: 'i4', day: 'Dec 25', time: '6:30 PM', title: 'White Elephant Gift Exchange ($25)', notes: 'Fireside games & trivia night' },
+        { id: 'i5', day: 'Dec 26', time: '10:30 AM', title: 'Sierra Snow Tubing & Snow Play', notes: 'Leland Snowplay / Bear Valley area' },
+        { id: 'i6', day: 'Dec 27', time: '11:00 AM', title: 'Cabin Tidy-Up & Safe Drive Home', notes: 'Check Hwy 4 conditions before departure' }
+      ],
+      meals: [
+        { id: 'm1', slot: 'Dec 24 • Dinner', familyIdx: 0, menu: 'Warm winter soup, crusty bread & holiday pasta' },
+        { id: 'm2', slot: 'Dec 25 • Breakfast', familyIdx: 1, menu: 'Pancakes, scrambled eggs, bacon & fruit' },
+        { id: 'm3', slot: 'Dec 25 • Dinner', familyIdx: 2, menu: 'Festive holiday roast / entrée & sides' },
+        { id: 'm4', slot: 'Dec 26 • Breakfast', familyIdx: 3, menu: 'Waffles, oatmeal bar & coffee station' },
+        { id: 'm5', slot: 'Dec 26 • Dinner', familyIdx: 4, menu: 'Hearty chili, tacos or fireside comfort bowls' },
+        { id: 'm6', slot: 'Dec 27 • Breakfast', familyIdx: 0, menu: 'Quick pastries, yogurt, fruit & road snacks' }
+      ],
+      groceries: [
+        { id: 'g1', name: 'Hot cocoa mix & marshmallows', category: 'Breakfast & Coffee', ownerIdx: 0, done: false },
+        { id: 'g2', name: 'Coffee beans, tea & creamer', category: 'Breakfast & Coffee', ownerIdx: 1, done: false },
+        { id: 'g3', name: 'Kid snacks, fruit & juice boxes', category: 'Snacks & Kids', ownerIdx: 2, done: false },
+        { id: 'g4', name: 'Charcuterie, chips & dips', category: 'Snacks & Kids', ownerIdx: 3, done: false },
+        { id: 'g5', name: 'Sparkling cider, wine & sodas', category: 'Dinner & Drinks', ownerIdx: 4, done: false },
+        { id: 'g6', name: 'Cooking oil, salt/pepper & foil', category: 'Pantry & Staples', ownerIdx: 0, done: false }
+      ],
+      supplies: [
+        { id: 's1', name: 'Board games, cards & holiday trivia', ownerIdx: 1, done: false },
+        { id: 's2', name: 'First-aid kit & cold/motion meds', ownerIdx: 2, done: false },
+        { id: 's3', name: 'Extra trash bags, paper towels & wipes', ownerIdx: 3, done: false },
+        { id: 's4', name: 'Portable speaker & phone chargers', ownerIdx: 4, done: false }
+      ],
+      expenses: [
+        { id: 'e1', desc: 'Arnold Cabin Rental (Dec 24–27)', amount: 2400, payerIdx: 0 },
+        { id: 'e2', desc: 'Shared Groceries & Holiday Snacks', amount: 350, payerIdx: 1 }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        if (!parsed.coverPhoto || parsed.coverPhoto === 'image_bcf6bf.jpg') {
+          parsed.coverPhoto = DEFAULT_COVER_IMAGE;
+        }
+        return { ...structuredClone(DEFAULT_STATE), ...parsed };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Could not persist state:', err);
+      }
+    }
+
+    function showToast(msg, icon = '🎄') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 280);
+      }, 2800);
+    }
+
+    function navigateTo(pageId) {
+      state.activePage = pageId;
+      saveState();
+
+      ['home', 'cabin', 'itinerary', 'food', 'celebrations'].forEach((id) => {
+        const el = document.getElementById(`page-${id}`);
+        if (el) el.classList.toggle('hidden', id !== pageId);
+      });
+
+      document.querySelectorAll('.page-tab').forEach((btn) => {
+        const active = btn.dataset.pageTab === pageId;
+        btn.className = active
+          ? 'page-tab px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-cranberry text-parchment border border-champagne/60 shadow-sm'
+          : 'page-tab px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer text-parchment/85 hover:bg-evergreen';
+      });
+
+      document.querySelectorAll('.mobile-tab').forEach((btn) => {
+        const active = btn.dataset.mobileTab === pageId;
+        btn.className = active
+          ? 'mobile-tab flex flex-col items-center py-1 px-2.5 rounded-xl text-[10px] font-bold bg-cranberry text-parchment border border-champagne/50'
+          : 'mobile-tab flex flex-col items-center py-1 px-2.5 rounded-xl text-[10px] font-semibold text-parchment/80';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchFoodTab(tab) {
+      state.activeFoodTab = tab;
+      saveState();
+      ['meals', 'groceries', 'supplies'].forEach((t) => {
+        document.getElementById(`food-panel-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.food-tab').forEach((btn) => {
+        const active = btn.dataset.foodTab === tab;
+        btn.className = active
+          ? 'food-tab px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-cranberry text-parchment border border-champagne/50'
+          : 'food-tab px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer text-parchment/85 hover:text-parchment';
+      });
+    }
+
+    function filterItinerary(day) {
+      state.activeDayFilter = day;
+      saveState();
+      renderItinerary();
+    }
+
+    function handleExternalLink(e, key, label) {
+      const url = (state[key] || '').trim();
+      if (!url) {
+        e.preventDefault();
+        showToast(`Add your ${label} link in "Customize Trip" first!`, '🔗');
+        openSetupModal();
+      }
+    }
+
+    function copyField(elementId) {
+      const text = document.getElementById(elementId)?.textContent || '';
+      navigator.clipboard?.writeText(text);
+      showToast(`Copied: ${text}`, '📋');
+    }
+
+    function familyName(idx) {
+      const fam = state.families[idx] || state.families[0];
+      return fam ? fam.name : `Family ${idx + 1}`;
+    }
+
+    function renderAll() {
+      const isSplit = state.heroLayout === 'split';
+      document.getElementById('hero-layout-overlay').classList.toggle('hidden', isSplit);
+      document.getElementById('hero-layout-split').classList.toggle('hidden', !isSplit);
+
+      if (state.coverPhoto) {
+        document.getElementById('hero-cover-photo').src = state.coverPhoto;
+        document.getElementById('hero-split-photo').src = state.coverPhoto;
+      }
+
+      document.getElementById('display-cabin-name').textContent = state.cabinName;
+      document.getElementById('display-address').textContent = state.address;
+      document.getElementById('display-checkin').textContent = state.checkin;
+      document.getElementById('display-checkout').textContent = state.checkout;
+      document.getElementById('display-wifi').textContent = state.wifi;
+      document.getElementById('display-doorcode').textContent = state.doorcode;
+
+      document.getElementById('maps-link-btn').href = `https://maps.google.com/?q=${encodeURIComponent(state.address)}`;
+      if (state.airbnbUrl) document.getElementById('airbnb-link-btn').href = state.airbnbUrl;
+      if (state.splitwiseUrl) document.getElementById('splitwise-link-btn').href = state.splitwiseUrl;
+      if (state.photosUrl) document.getElementById('photos-link-btn').href = state.photosUrl;
+
+      const totalAdults = state.families.reduce((s, f) => s + (Number(f.adults) || 0), 0);
+      const totalKids = state.families.reduce((s, f) => s + (Number(f.kids) || 0), 0);
+      const totalGuests = totalAdults + totalKids;
+      document.getElementById('roster-headcount-summary').textContent =
+        `${totalAdults} Adults • ${totalKids} Kids • ${totalGuests} Total Guests`;
+      const mealBadge = document.getElementById('meal-guest-badge');
+      if (mealBadge) mealBadge.textContent = `${totalGuests} Guests Planned`;
+
+      document.getElementById('home-roster-list').innerHTML = state.families.map((f, idx) => `
+        <div class="flex items-center justify-between bg-white rounded-2xl px-3.5 py-2.5 border border-parchment-border text-xs">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-full ${idx % 2 === 0 ? 'bg-cranberry' : 'bg-evergreen'} text-parchment font-bold flex items-center justify-center text-[11px]">${idx + 1}</span>
+            <span class="font-bold text-evergreen">${escapeHtml(f.name)}</span>
+          </div>
+          <span class="text-cranberry font-bold">${f.adults} ${Number(f.adults) === 1 ? 'Adult' : 'Adults'} • ${f.kids} ${Number(f.kids) === 1 ? 'Kid' : 'Kids'}</span>
+        </div>
+      `).join('');
+
+      const optionsHtml = state.families.map((f, i) => `<option value="${i}">${escapeHtml(f.name)}</option>`).join('');
+      ['groc-owner', 'supp-owner', 'exp-payer'].forEach((id) => {
+        const sel = document.getElementById(id);
+        if (sel) sel.innerHTML = optionsHtml;
+      });
+
+      renderCarChecklist();
+      renderItinerary();
+      renderMeals();
+      renderGroceries();
+      renderSupplies();
+      renderExpenses();
+      navigateTo(state.activePage || 'home');
+      switchFoodTab(state.activeFoodTab || 'meals');
+    }
+
+    function renderCarChecklist() {
+      const doneCount = state.carChecks.filter((c) => c.done).length;
+      document.getElementById('car-check-count').textContent = `${doneCount} / ${state.carChecks.length} Checked`;
+      document.getElementById('car-checklist').innerHTML = state.carChecks.map((c) => `
+        <label class="flex items-center gap-2 bg-parchment px-3 py-2 rounded-xl border border-parchment-border cursor-pointer">
+          <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleCarCheck('${c.id}')" class="accent-cranberry rounded" />
+          <span class="${c.done ? 'line-through text-evergreen-soft' : 'text-pineink'}">${escapeHtml(c.label)}</span>
+        </label>
+      `).join('');
+    }
+
+    function toggleCarCheck(id) {
+      const item = state.carChecks.find((c) => c.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderCarChecklist();
+      }
+    }
+
+    function renderItinerary() {
+      document.querySelectorAll('.day-filter-btn').forEach((btn) => {
+        const active = btn.dataset.dayFilter === state.activeDayFilter;
+        btn.className = active
+          ? 'day-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-cranberry text-parchment border border-champagne/50'
+          : 'day-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-parchment text-evergreen hover:bg-parchment-warm border border-parchment-border';
+      });
+
+      const items = state.activeDayFilter === 'ALL'
+        ? state.itinerary
+        : state.itinerary.filter((i) => i.day === state.activeDayFilter);
+
+      const listEl = document.getElementById('itinerary-list');
+      if (!items.length) {
+        listEl.innerHTML = `<p class="text-xs text-evergreen-soft italic p-4 bg-parchment rounded-2xl">No events for ${state.activeDayFilter} yet—add one above!</p>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map((item, idx) => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white rounded-2xl p-4 border border-parchment-border">
+          <div class="flex items-start sm:items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg ${idx % 2 === 0 ? 'bg-evergreen' : 'bg-cranberry'} text-parchment text-xs font-bold shrink-0">${escapeHtml(item.day)}</span>
+            <div>
+              <p class="font-bold text-evergreen text-sm">${escapeHtml(item.title)} <span class="text-cranberry font-semibold text-xs ml-1">• ${escapeHtml(item.time)}</span></p>
+              ${item.notes ? `<p class="text-xs text-evergreen-soft mt-0.5">${escapeHtml(item.notes)}</p>` : ''}
+            </div>
+          </div>
+          <button onclick="deleteItineraryItem('${item.id}')" class="text-xs font-semibold text-cranberry hover:underline self-end sm:self-center cursor-pointer">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function addItineraryItem(e) {
+      e.preventDefault();
+      const day = document.getElementById('itin-day').value;
+      const time = document.getElementById('itin-time').value.trim();
+      const title = document.getElementById('itin-title').value.trim();
+      const notes = document.getElementById('itin-notes').value.trim();
+      if (!time || !title) return;
+      state.itinerary.push({ id: 'i_' + Date.now(), day, time, title, notes });
+      saveState();
+      e.target.reset();
+      renderItinerary();
+      showToast('Added to itinerary!', '🛷');
+    }
+
+    function deleteItineraryItem(id) {
+      state.itinerary = state.itinerary.filter((i) => i.id !== id);
+      saveState();
+      renderItinerary();
+    }
+
+    function renderMeals() {
+      const tbody = document.getElementById('meal-table-body');
+      tbody.innerHTML = state.meals.map((m) => `
+        <tr>
+          <td class="py-3 px-3 font-bold text-evergreen whitespace-nowrap">${escapeHtml(m.slot)}</td>
+          <td class="py-3 px-3">
+            <select onchange="updateMealFamily('${m.id}', this.value)" class="px-2.5 py-1.5 rounded-xl bg-parchment border border-parchment-border text-xs font-bold text-evergreen">
+              ${state.families.map((f, i) => `<option value="${i}" ${Number(m.familyIdx) === i ? 'selected' : ''}>${escapeHtml(f.name)}</option>`).join('')}
+            </select>
+          </td>
+          <td class="py-3 px-3">
+            <input type="text" value="${escapeAttr(m.menu)}" onchange="updateMealMenu('${m.id}', this.value)" class="w-full px-3 py-1.5 rounded-xl bg-parchment border border-parchment-border text-xs text-pineink" />
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateMealFamily(id, val) {
+      const m = state.meals.find((x) => x.id === id);
+      if (m) {
+        m.familyIdx = Number(val);
+        saveState();
+        showToast('Meal lead updated', '🍽️');
+      }
+    }
+
+    function updateMealMenu(id, val) {
+      const m = state.meals.find((x) => x.id === id);
+      if (m) {
+        m.menu = val;
+        saveState();
+      }
+    }
+
+    function renderGroceries() {
+      const done = state.groceries.filter((g) => g.done).length;
+      document.getElementById('grocery-progress-text').textContent = `${done} of ${state.groceries.length} items checked off`;
+      document.getElementById('grocery-list').innerHTML = state.groceries.map((g) => `
+        <div class="flex items-center justify-between gap-2 bg-white rounded-2xl px-3.5 py-2.5 border border-parchment-border text-xs">
+          <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+            <input type="checkbox" ${g.done ? 'checked' : ''} onchange="toggleGrocery('${g.id}')" class="accent-cranberry" />
+            <div class="truncate">
+              <span class="font-semibold ${g.done ? 'line-through text-evergreen-soft' : 'text-evergreen'}">${escapeHtml(g.name)}</span>
+              <span class="text-[11px] text-evergreen-soft ml-1.5">• ${escapeHtml(g.category)}</span>
+            </div>
+          </label>
+          <span class="px-2 py-0.5 rounded-full bg-cranberry-tint text-cranberry font-bold text-[11px] shrink-0">${escapeHtml(familyName(g.ownerIdx))}</span>
+        </div>
+      `).join('');
+    }
+
+    function addGroceryItem(e) {
+      e.preventDefault();
+      const name = document.getElementById('groc-name').value.trim();
+      const category = document.getElementById('groc-category').value;
+      const ownerIdx = Number(document.getElementById('groc-owner').value);
+      if (!name) return;
+      state.groceries.push({ id: 'g_' + Date.now(), name, category, ownerIdx, done: false });
+      saveState();
+      e.target.reset();
+      renderGroceries();
+      showToast('Grocery item added!', '🛒');
+    }
+
+    function toggleGrocery(id) {
+      const item = state.groceries.find((g) => g.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderGroceries();
+      }
+    }
+
+    function renderSupplies() {
+      document.getElementById('supplies-list').innerHTML = state.supplies.map((s) => `
+        <div class="flex items-center justify-between gap-2 bg-white rounded-2xl px-3.5 py-2.5 border border-parchment-border text-xs">
+          <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+            <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleSupply('${s.id}')" class="accent-evergreen" />
+            <span class="font-semibold truncate ${s.done ? 'line-through text-evergreen-soft' : 'text-evergreen'}">${escapeHtml(s.name)}</span>
+          </label>
+          <span class="px-2 py-0.5 rounded-full bg-evergreen text-parchment font-bold text-[11px] shrink-0">${escapeHtml(familyName(s.ownerIdx))}</span>
+        </div>
+      `).join('');
+    }
+
+    function addSupplyItem(e) {
+      e.preventDefault();
+      const name = document.getElementById('supp-name').value.trim();
+      const ownerIdx = Number(document.getElementById('supp-owner').value);
+      if (!name) return;
+      state.supplies.push({ id: 's_' + Date.now(), name, ownerIdx, done: false });
+      saveState();
+      e.target.reset();
+      renderSupplies();
+      showToast('Supply added!', '📦');
+    }
+
+    function toggleSupply(id) {
+      const item = state.supplies.find((s) => s.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderSupplies();
+      }
+    }
+
+    function renderExpenses() {
+      const total = state.expenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+      const perFamily = total / 5;
+      document.getElementById('exp-total-display').textContent = `$${total.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+      document.getElementById('exp-per-family-display').textContent = `$${perFamily.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      document.getElementById('expense-list').innerHTML = state.expenses.map((exp) => `
+        <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-2xl border border-parchment-border text-xs">
+          <div>
+            <p class="font-bold text-evergreen">${escapeHtml(exp.desc)}</p>
+            <p class="text-[11px] text-evergreen-soft">Paid by ${escapeHtml(familyName(exp.payerIdx))}</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-bold text-cranberry text-sm">$${Number(exp.amount).toFixed(2)}</span>
+            <button onclick="deleteExpense('${exp.id}')" class="text-cranberry hover:underline cursor-pointer">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addExpenseItem(e) {
+      e.preventDefault();
+      const desc = document.getElementById('exp-desc').value.trim();
+      const amount = parseFloat(document.getElementById('exp-amount').value);
+      const payerIdx = Number(document.getElementById('exp-payer').value);
+      if (!desc || isNaN(amount) || amount < 0) return;
+      state.expenses.push({ id: 'e_' + Date.now(), desc, amount, payerIdx });
+      saveState();
+      e.target.reset();
+      renderExpenses();
+      showToast('Expense added!', '💰');
+    }
+
+    function deleteExpense(id) {
+      state.expenses = state.expenses.filter((e) => e.id !== id);
+      saveState();
+      renderExpenses();
+    }
+
+    function openSetupModal() {
+      document.getElementById('setup-hero-layout').value = state.heroLayout || 'overlay';
+      document.getElementById('setup-cabin-name').value = state.cabinName;
+      document.getElementById('setup-address').value = state.address;
+      document.getElementById('setup-checkin').value = state.checkin;
+      document.getElementById('setup-checkout').value = state.checkout;
+      document.getElementById('setup-wifi').value = state.wifi;
+      document.getElementById('setup-doorcode').value = state.doorcode;
+      document.getElementById('setup-airbnb-url').value = state.airbnbUrl || '';
+      document.getElementById('setup-splitwise-url').value = state.splitwiseUrl || '';
+      document.getElementById('setup-photos-url').value = state.photosUrl || '';
+
+      document.getElementById('setup-families-container').innerHTML = state.families.map((f, i) => `
+        <div class="grid grid-cols-12 gap-2 items-center bg-parchment p-2.5 rounded-xl border border-parchment-border">
+          <input type="text" id="fam-name-${i}" value="${escapeAttr(f.name)}" class="col-span-6 px-2.5 py-1.5 rounded-lg bg-white border border-parchment-border text-xs font-semibold" />
+          <input type="number" min="0" id="fam-adults-${i}" value="${f.adults}" class="col-span-3 px-2 py-1.5 rounded-lg bg-white border border-parchment-border text-xs" placeholder="Adults" />
+          <input type="number" min="0" id="fam-kids-${i}" value="${f.kids}" class="col-span-3 px-2 py-1.5 rounded-lg bg-white border border-parchment-border text-xs" placeholder="Kids" />
+        </div>
+      `).join('');
+
+      document.getElementById('setup-modal').classList.remove('hidden');
+    }
+
+    function closeSetupModal() {
+      document.getElementById('setup-modal').classList.add('hidden');
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.coverPhoto = reader.result;
+        saveState();
+        renderAll();
+        showToast('Cover photo updated!', '🖼️');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCoverPhoto() {
+      state.coverPhoto = DEFAULT_COVER_IMAGE;
+      saveState();
+      renderAll();
+      showToast('Restored default snowy window cover!', '🎄');
+    }
+
+    function saveSetupModal() {
+      state.heroLayout = document.getElementById('setup-hero-layout').value || 'overlay';
+      state.cabinName = document.getElementById('setup-cabin-name').value.trim() || DEFAULT_STATE.cabinName;
+      state.address = document.getElementById('setup-address').value.trim() || DEFAULT_STATE.address;
+      state.checkin = document.getElementById('setup-checkin').value.trim() || DEFAULT_STATE.checkin;
+      state.checkout = document.getElementById('setup-checkout').value.trim() || DEFAULT_STATE.checkout;
+      state.wifi = document.getElementById('setup-wifi').value.trim() || DEFAULT_STATE.wifi;
+      state.doorcode = document.getElementById('setup-doorcode').value.trim() || DEFAULT_STATE.doorcode;
+      state.airbnbUrl = document.getElementById('setup-airbnb-url').value.trim();
+      state.splitwiseUrl = document.getElementById('setup-splitwise-url').value.trim();
+      state.photosUrl = document.getElementById('setup-photos-url').value.trim();
+
+      state.families = state.families.map((f, i) => ({
+        name: document.getElementById(`fam-name-${i}`).value.trim() || `Family ${i + 1}`,
+        adults: Math.max(0, parseInt(document.getElementById(`fam-adults-${i}`).value, 10) || 0),
+        kids: Math.max(0, parseInt(document.getElementById(`fam-kids-${i}`).value, 10) || 0)
+      }));
+
+      saveState();
+      closeSetupModal();
+      renderAll();
+      showToast('Trip details & layout saved!', '✨');
+    }
+
+    function openShareModal() {
+      const lines = [
+        `🎄 CHRISTMAS IN THE MOUNTAINS 2026`,
+        `📍 Arnold, CA • Dec 24–27, 2026 • 5 Families`,
+        `🏡 Cabin: ${state.cabinName} (${state.address})`,
+        `⏰ Check-In: ${state.checkin} | Check-Out: ${state.checkout}`,
+        `📶 Wi-Fi: ${state.wifi} | 🔑 Door: ${state.doorcode}`,
+        ``,
+        `👨‍👩‍👧‍👦 Families: ${state.families.map((f) => `${f.name} (${f.adults}A/${f.kids}K)`).join(', ')}`,
+        `🛷 Snow Day: Dec 26 — Snow Tubing & Snow Play`,
+        `🎁 Holiday: White Elephant ($25 limit) & Fireside Games`
+      ];
+      if (state.airbnbUrl) lines.push(`Airbnb: ${state.airbnbUrl}`);
+      if (state.splitwiseUrl) lines.push(`Splitwise: ${state.splitwiseUrl}`);
+      if (state.photosUrl) lines.push(`Photos: ${state.photosUrl}`);
+
+      document.getElementById('share-summary-box').value = lines.join('
+');
+      document.getElementById('share-modal').classList.remove('hidden');
+    }
+
+    function closeShareModal() {
+      document.getElementById('share-modal').classList.add('hidden');
+    }
+
+    function copyShareSummary() {
+      const text = document.getElementById('share-summary-box').value;
+      navigator.clipboard?.writeText(text);
+      showToast('Trip summary copied to clipboard!', '📋');
+    }
+
+    function exportTripJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'christmas-in-the-mountains-2026.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded trip JSON backup!', '⬇️');
+    }
+
+    function importTripJson(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          state = { ...structuredClone(DEFAULT_STATE), ...imported };
+          saveState();
+          renderAll();
+          closeShareModal();
+          showToast('Trip data imported!', '⬆️');
+        } catch {
+          showToast('Invalid JSON file', '⚠️');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_STATE);
+      renderAll();
+      closeShareModal();
+      showToast('Reset to default trip template!', '🎄');
+    }
+
+    function updateCountdown() {
+      const target = new Date('2026-12-24T16:00:00').getTime();
+      const diff = Math.max(0, target - Date.now());
+      const days = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      const hours = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+      const mins = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+      const secs = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+
+      const map = [
+        ['cd-days', days], ['cd-hours', hours], ['cd-mins', mins], ['cd-secs', secs],
+        ['cd-split-days', days], ['cd-split-hours', hours], ['cd-split-mins', mins], ['cd-split-secs', secs]
+      ];
+      for (const [id, val] of map) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+    }
+
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+
+    function resizeSnow() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initSnow() {
+      resizeSnow();
+      flakes = Array.from({ length: 55 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.8 + 1,
+        d: Math.random() * 1 + 0.4,
+        drift: Math.random() * 0.6 - 0.3
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!state.snowEnabled) return;
+      ctx.fillStyle = 'rgba(255, 253, 248, 0.78)';
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+
+      for (const f of flakes) {
+        f.y += f.d;
+        f.x += f.drift;
+        if (f.y > canvas.height) {
+          f.y = -6;
+          f.x = Math.random() * canvas.width;
+        }
+        if (f.x > canvas.width) f.x = 0;
+        if (f.x < 0) f.x = canvas.width;
+      }
+    }
+
+    function toggleSnowfall() {
+      state.snowEnabled = !state.snowEnabled;
+      saveState();
+      document.getElementById('snow-status').textContent = state.snowEnabled ? 'On' : 'Off';
+      showToast(state.snowEnabled ? 'Gentle snowfall enabled!' : 'Snowfall paused', '❄️');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? '').replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('resize', resizeSnow);
+    initSnow();
+    document.getElementById('snow-status').textContent = state.snowEnabled ? 'On' : 'Off';
+    renderAll();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    setInterval(drawSnow, 33);
+  </script>
+</body>
+</html>
