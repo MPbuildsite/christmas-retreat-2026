@@ -136,7 +136,7 @@
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="text-champagne-light">✦</span>
-        <span class="font-semibold">Arnold, California • Dec 24–27, 2026 • 11:00 AM – 4:00 PM • 5-Family Christmas Hub</span>
+        <span id="ribbon-schedule-text" class="font-semibold">Arnold, CA • Dec 24–27, 2026 • 11:00 AM – 4:00 PM • 5-Family Christmas Hub</span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <button onclick="toggleSnowfall()" class="px-3 py-1 rounded-full bg-evergreen-deep text-parchment border border-champagne/40 hover:border-champagne transition flex items-center gap-1.5 cursor-pointer">
@@ -193,7 +193,7 @@
             <span class="font-serif font-bold text-xl sm:text-2xl text-parchment tracking-tight leading-none">Christmas in the Mountains</span>
             <span class="px-2 py-0.5 rounded-full bg-champagne text-espresso font-bold text-[11px]">2026</span>
           </div>
-          <p class="text-xs text-champagne-light font-medium mt-0.5">5-Family Holiday Retreat • Arnold, CA • Dec 24–27 • 11 AM – 4 PM</p>
+          <p id="header-subtitle" class="text-xs text-champagne-light font-medium mt-0.5">5-Family Holiday Retreat • Arnold, CA • Dec 24–27, 2026 • 11:00 AM – 4:00 PM</p>
         </div>
       </button>
 
@@ -251,6 +251,7 @@
     <!-- SUB-PAGE 1: HOME                                                    -->
     <!-- =================================================================== -->
     <section id="page-home" class="page-view space-y-7">
+      <!-- Layout Mode A: Full-Bleed Overlay -->
       <div id="hero-layout-overlay" class="hidden rounded-3xl border-2 border-champagne/70 shadow-festive overflow-hidden relative bg-espresso text-parchment min-h-[430px] sm:min-h-[470px] flex items-end">
         <img
           id="hero-cover-photo"
@@ -268,7 +269,7 @@
           <div class="max-w-2xl bg-evergreen-deep/75 backdrop-blur-md border border-champagne/55 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cranberry text-parchment text-xs font-bold tracking-wide shadow-sm border border-champagne/40">
-                ✨ Arnold, CA | Dec 24–27, 2026 | 11 AM – 4 PM | 5 Families
+                ✨ Arnold, CA • Dec 24–27, 2026 • 11:00 AM – 4:00 PM • 5 Families
               </span>
               <button onclick="openSetupModal()" class="text-[11px] font-semibold text-champagne-light hover:underline cursor-pointer">
                 🖼️ Change Photo / Layout
@@ -283,11 +284,11 @@
             </div>
 
             <p class="text-parchment/90 text-xs sm:text-sm leading-relaxed">
-              Welcome to our 5-family holiday command center (Dec 24–27, 11:00 AM – 4:00 PM)! Use the tabs above to explore cabin codes, Hwy 4 snow chain updates, our Dec 26 tubing plan, meal rotations, and shared holiday memories.
+              <strong>Dec 24–27, 2026</strong> • Daily window: <strong>11:00 AM – 4:00 PM</strong>. Explore cabin codes, Hwy 4 snow chain updates, our Dec 26 tubing plan, meal rotations, and shared holiday memories.
             </p>
 
             <div class="pt-1">
-              <p class="text-[11px] uppercase tracking-widest text-champagne-light font-bold mb-2">Countdown to Retreat Start (Dec 24 • 11:00 AM)</p>
+              <p class="text-[11px] uppercase tracking-widest text-champagne-light font-bold mb-2">Countdown to Dec 24 • 11:00 AM</p>
               <div class="grid grid-cols-4 gap-2.5 max-w-md text-center">
                 <div class="bg-cranberry-dark/90 border border-champagne/45 rounded-2xl py-2.5">
                   <div id="cd-days" class="font-serif text-2xl sm:text-3xl font-bold text-champagne-light">--</div>
@@ -311,12 +312,13 @@
         </div>
       </div>
 
-      <div id="hero-layout-split" class="rounded-3xl border-2 border-champagne/70 shadow-festive overflow-hidden xmas-page-banner text-parchment grid grid-cols-1 lg:grid-cols-12">
-        <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+      <!-- Layout Mode B: Split Screen (Left Info & Schedule, Right Photo) -->
+      <div id="hero-layout-split" class="rounded-3xl border-2 border-champagne/70 shadow-festive overflow-hidden xmas-page-banner text-parchment grid grid-cols-1 md:grid-cols-2">
+        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cranberry text-parchment text-xs font-bold border border-champagne/40">
-                🎄 Arnold, CA • Dec 24–27 • 11 AM – 4 PM • 5 Families
+                🎄 Arnold, CA • Dec 24–27, 2026 • 11:00 AM – 4:00 PM
               </span>
               <button onclick="openSetupModal()" class="text-[11px] font-semibold text-champagne-light hover:underline cursor-pointer">
                 🖼️ Change Photo / Layout
@@ -327,12 +329,12 @@
               Christmas in the <span class="text-champagne-light italic">Mountains</span> 2026
             </h1>
             <p class="text-parchment/90 text-xs sm:text-sm leading-relaxed">
-              Every page is styled in festive evergreen, cranberry, and gold so our 5 families can check cabin details, snow chains, meals, and holiday celebrations in one spot.
+              <strong>Dates:</strong> Dec 24 – Dec 27, 2026 &nbsp;|&nbsp; <strong>Daily Timing:</strong> 11:00 AM – 4:00 PM &nbsp;|&nbsp; <strong>5 Families:</strong> 9 Adults • 6 Kids • 15 Total Guests.
             </p>
           </div>
 
           <div>
-            <p class="text-[11px] uppercase tracking-widest text-champagne-light font-bold mb-2">Countdown to Retreat Start (Dec 24 • 11:00 AM)</p>
+            <p class="text-[11px] uppercase tracking-widest text-champagne-light font-bold mb-2">Countdown to Dec 24 • 11:00 AM</p>
             <div class="grid grid-cols-4 gap-2 text-center">
               <div class="bg-cranberry-dark/90 border border-champagne/45 rounded-2xl py-2.5">
                 <div id="cd-split-days" class="font-serif text-2xl font-bold text-champagne-light">--</div>
@@ -354,7 +356,7 @@
           </div>
         </div>
 
-        <div class="lg:col-span-6 min-h-[300px] lg:min-h-[430px] relative border-t lg:border-t-0 lg:border-l border-champagne/50">
+        <div class="min-h-[300px] md:min-h-[430px] relative border-t md:border-t-0 md:border-l border-champagne/50 bg-espresso">
           <img
             id="hero-split-photo"
             src="849606770_1105777198606422_8152127537355767814_n.jpeg"
@@ -380,8 +382,8 @@
           </div>
 
           <div class="mt-5 pt-4 border-t border-parchment-border flex items-center justify-between text-xs text-evergreen-soft">
-            <span>🌲 Arnold, CA • 11 AM – 4 PM</span>
-            <span class="font-bold text-cranberry">Dec 24–27, 2026</span>
+            <span id="roster-timing-footer">🌲 Dec 24–27, 2026 • 11:00 AM – 4:00 PM</span>
+            <span class="font-bold text-cranberry">Arnold, CA</span>
           </div>
         </div>
 
@@ -405,7 +407,7 @@
                 <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-evergreen/10 text-evergreen font-bold">Dec 24–27</span>
               </div>
               <h3 class="font-serif text-xl font-bold text-cranberry group-hover:text-evergreen transition">Itinerary & Snow Adventure</h3>
-              <p class="text-xs text-pineink/80 mt-1.5 leading-relaxed">4-day schedule (11 AM – 4 PM daily window) plus our Dec 26 Leland Snowplay / Bear Valley tubing adventure.</p>
+              <p class="text-xs text-pineink/80 mt-1.5 leading-relaxed">4-day schedule (Dec 24–27 • 11:00 AM – 4:00 PM) plus our Dec 26 Leland Snowplay / Bear Valley tubing adventure.</p>
             </div>
             <span class="text-xs font-bold text-evergreen mt-4 inline-flex items-center gap-1">Open Itinerary & Snow →</span>
           </button>
@@ -429,7 +431,7 @@
                 <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-cranberry-tint text-cranberry border border-cranberry/25">Holiday Hub</span>
               </div>
               <h3 class="font-serif text-xl font-bold text-evergreen group-hover:text-cranberry transition">Celebrations, Splitwise & Photos</h3>
-              <p class="text-xs text-evergreen-soft mt-1.5 leading-relaxed">White Elephant ($25 limit) rules, Santa morning plan, Shared Google Photos, and 5-family expense splitter.</p>
+              <p class="text-xs text-evergreen-soft mt-1.5 leading-relaxed">White Elephant ($25 limit) rules, holiday gathering plan, Shared Google Photos, and 5-family expense splitter.</p>
             </div>
             <span class="text-xs font-bold text-cranberry mt-4 inline-flex items-center gap-1">Open Celebrations & Photos →</span>
           </button>
@@ -480,12 +482,12 @@
 
             <div class="grid grid-cols-2 gap-3">
               <div class="bg-cranberry-tint rounded-2xl p-4 border border-cranberry/25">
-                <span class="text-[11px] font-bold uppercase text-cranberry">Dates & Daily Window</span>
-                <p id="display-checkin" class="font-bold text-evergreen text-sm sm:text-base mt-1">Dec 24–27 • 11:00 AM</p>
+                <span class="text-[11px] font-bold uppercase text-cranberry">Dates & Start Time</span>
+                <p id="display-checkin" class="font-bold text-evergreen text-sm sm:text-base mt-1">Dec 24–27, 2026 • 11:00 AM</p>
               </div>
               <div class="bg-evergreen/5 rounded-2xl p-4 border border-evergreen/20">
-                <span class="text-[11px] font-bold uppercase text-evergreen">Daily Wrap / Check-Out</span>
-                <p id="display-checkout" class="font-bold text-evergreen text-sm sm:text-base mt-1">4:00 PM Daily • Dec 27</p>
+                <span class="text-[11px] font-bold uppercase text-evergreen">Daily End Time</span>
+                <p id="display-checkout" class="font-bold text-evergreen text-sm sm:text-base mt-1">4:00 PM Daily</p>
               </div>
             </div>
 
@@ -573,7 +575,7 @@
     <section id="page-itinerary" class="page-view hidden space-y-6">
       <div class="xmas-page-banner text-parchment rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span class="inline-block px-3 py-0.5 rounded-full bg-evergreen-deep text-champagne-light text-[11px] font-bold uppercase tracking-widest border border-champagne/40">Sub-Page 3 of 5 • Dec 24–27 • 11 AM – 4 PM</span>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-evergreen-deep text-champagne-light text-[11px] font-bold uppercase tracking-widest border border-champagne/40">Sub-Page 3 of 5 • Dec 24–27, 2026 • 11:00 AM – 4:00 PM</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">🛷 Trip Itinerary & Snow Adventure</h2>
           <p class="text-sm text-champagne-light/90 mt-1">Filter day-by-day plans, add custom group events, and review our Dec 26 snow tubing spotlight.</p>
         </div>
@@ -589,7 +591,7 @@
           </span>
           <h3 class="font-serif text-2xl sm:text-3xl font-bold text-evergreen">Sierra Snow Tubing & Family Snow Play</h3>
           <p class="text-sm text-pineink leading-relaxed">
-            Shortlisted options along Highway 4 include <strong>Leland Snowplay</strong> (classic tubing & sledding hill) and <strong>Bear Valley / nearby snow play areas</strong>. Schedule runs smoothly within our <strong>11:00 AM – 4:00 PM</strong> window with dry clothes and hot cocoa.
+            Shortlisted options along Highway 4 include <strong>Leland Snowplay</strong> (classic tubing & sledding hill) and <strong>Bear Valley / nearby snow play areas</strong>. Schedule runs within our <strong>Dec 24–27, 2026 • 11:00 AM – 4:00 PM</strong> daily window.
           </p>
           <div class="flex flex-wrap gap-2 pt-1 text-xs">
             <span class="px-3 py-1.5 rounded-xl bg-evergreen text-parchment font-semibold">🧤 Waterproof gloves & snow pants</span>
@@ -598,7 +600,7 @@
           </div>
         </div>
         <div class="lg:col-span-5 bg-evergreen text-parchment rounded-2xl p-5 space-y-3 border border-champagne/50">
-          <p class="text-xs uppercase tracking-widest text-champagne-light font-bold">Daily Retreat Window (11 AM – 4 PM)</p>
+          <p class="text-xs uppercase tracking-widest text-champagne-light font-bold">Daily Retreat Window (11:00 AM – 4:00 PM)</p>
           <div class="space-y-2 text-xs">
             <div class="flex justify-between border-b border-champagne/25 pb-1.5">
               <span class="text-champagne-light font-semibold">11:00 AM</span>
@@ -610,7 +612,7 @@
             </div>
             <div class="flex justify-between">
               <span class="text-champagne-light font-semibold">4:00 PM</span>
-              <span class="font-bold">Afternoon wrap & cozy wind-down</span>
+              <span class="font-bold">Daily wrap-up & wind-down</span>
             </div>
           </div>
         </div>
@@ -634,7 +636,7 @@
             <option value="Dec 26">Dec 26</option>
             <option value="Dec 27">Dec 27</option>
           </select>
-          <input id="itin-time" type="text" placeholder="Time (e.g. 11:00 AM)" required class="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs text-pineink" />
+          <input id="itin-time" type="text" placeholder="11:00 AM – 4:00 PM" required class="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs text-pineink" />
           <input id="itin-title" type="text" placeholder="Activity title..." required class="sm:col-span-4 px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs text-pineink" />
           <input id="itin-notes" type="text" placeholder="Lead / notes (optional)" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs text-pineink" />
           <button type="submit" class="sm:col-span-2 px-3 py-2 rounded-xl bg-cranberry text-parchment font-bold text-xs hover:bg-cranberry-bright transition cursor-pointer">
@@ -757,7 +759,7 @@
                 <p class="text-xs text-evergreen-soft mt-1">1 wrapped gift per adult/couple; max 2 steals per gift; freeze on the 3rd steal. Fun, cozy, and festive!</p>
               </div>
               <div class="p-3.5 rounded-2xl bg-white border border-parchment-border">
-                <p class="font-bold text-evergreen">🧦 Holiday Gatherings (Dec 24–27 • 11 AM – 4 PM)</p>
+                <p class="font-bold text-evergreen">🧦 Holiday Gatherings (Dec 24–27 • 11:00 AM – 4:00 PM)</p>
                 <p class="text-xs text-evergreen-soft mt-1">Holiday movie & cocoa, kids' gift/stocking fun, and festive meals across all four days.</p>
               </div>
               <div class="p-3.5 rounded-2xl bg-white border border-parchment-border">
@@ -868,7 +870,7 @@
             <input id="setup-checkin" type="text" class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-border" />
           </div>
           <div>
-            <label class="font-bold text-evergreen block mb-1">Daily End / Check-Out</label>
+            <label class="font-bold text-evergreen block mb-1">Daily End Time</label>
             <input id="setup-checkout" type="text" class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-border" />
           </div>
           <div>
@@ -954,7 +956,15 @@
 
   <script>
     const DEFAULT_COVER_IMAGE = '849606770_1105777198606422_8152127537355767814_n.jpeg';
-    const STORAGE_KEY = 'xmas_arnold_2026_state_v8';
+    const STORAGE_KEY = 'xmas_arnold_2026_state_v9';
+
+    const DEFAULT_FAMILIES = [
+      { name: 'Kashmira & Family', adults: 2, kids: 1 },
+      { name: 'Jai & Family', adults: 2, kids: 1 },
+      { name: 'Mrunmayee & Family', adults: 2, kids: 1 },
+      { name: 'Shrutika & Family', adults: 1, kids: 2 },
+      { name: 'Sayli & Family', adults: 2, kids: 1 }
+    ];
 
     const DEFAULT_STATE = {
       activePage: 'home',
@@ -965,20 +975,14 @@
       coverPhoto: DEFAULT_COVER_IMAGE,
       cabinName: 'Pinecrest Timber Lodge',
       address: '1420 Ponderosa Ridge Rd, Arnold, CA 95223',
-      checkin: 'Dec 24–27 • 11:00 AM',
-      checkout: '4:00 PM Daily • Dec 27',
+      checkin: 'Dec 24–27, 2026 • 11:00 AM',
+      checkout: '4:00 PM Daily',
       wifi: 'PonderosaGuest / Snow2026!',
       doorcode: '#2426 (Front Door)',
       airbnbUrl: '',
       splitwiseUrl: '',
       photosUrl: '',
-      families: [
-        { name: 'Kashmira & Family', adults: 2, kids: 1 },
-        { name: 'Jai & Family', adults: 2, kids: 1 },
-        { name: 'Mrunmayee & Family', adults: 2, kids: 1 },
-        { name: 'Shrutika & Family', adults: 1, kids: 2 },
-        { name: 'Sayli & Family', adults: 2, kids: 1 }
-      ],
+      families: DEFAULT_FAMILIES.map((f) => ({ ...f })),
       carChecks: [
         { id: 'c1', label: 'Chains / snow socks packed', done: false },
         { id: 'c2', label: 'Tire tread & pressure checked', done: false },
@@ -992,10 +996,10 @@
         { id: 'i4', day: 'Dec 27', time: '11:00 AM – 4:00 PM', title: 'Final Day Hangout & Wrap-Up', notes: 'Check Hwy 4 conditions before departure' }
       ],
       meals: [
-        { id: 'm1', slot: 'Dec 24 • 11 AM – 4 PM', familyIdx: 0, menu: 'Warm winter soup, crusty bread & holiday pasta' },
-        { id: 'm2', slot: 'Dec 25 • 11 AM – 4 PM', familyIdx: 1, menu: 'Festive holiday brunch / entrée & sides' },
-        { id: 'm3', slot: 'Dec 26 • 11 AM – 4 PM', familyIdx: 2, menu: 'Post-tubing hot cocoa, chili & comfort bowls' },
-        { id: 'm4', slot: 'Dec 27 • 11 AM – 4 PM', familyIdx: 3, menu: 'Brunch bites, fruit, pastries & road snacks' }
+        { id: 'm1', slot: 'Dec 24 • 11:00 AM – 4:00 PM', familyIdx: 0, menu: 'Warm winter soup, crusty bread & holiday pasta' },
+        { id: 'm2', slot: 'Dec 25 • 11:00 AM – 4:00 PM', familyIdx: 1, menu: 'Festive holiday brunch / entrée & sides' },
+        { id: 'm3', slot: 'Dec 26 • 11:00 AM – 4:00 PM', familyIdx: 2, menu: 'Post-tubing hot cocoa, chili & comfort bowls' },
+        { id: 'm4', slot: 'Dec 27 • 11:00 AM – 4:00 PM', familyIdx: 3, menu: 'Brunch bites, fruit, pastries & road snacks' }
       ],
       groceries: [
         { id: 'g1', name: 'Hot cocoa mix & marshmallows', category: 'Breakfast & Coffee', ownerIdx: 0, done: false },
@@ -1017,21 +1021,46 @@
       ]
     };
 
-    let state = loadState();
+    function sanitizeFamilies(list) {
+      if (!Array.isArray(list) || list.length !== 5) {
+        return DEFAULT_FAMILIES.map((f) => ({ ...f }));
+      }
+      return list.map((f, idx) => ({
+        name: (f && typeof f.name === 'string' && f.name.trim()) ? f.name.trim() : DEFAULT_FAMILIES[idx].name,
+        adults: Number.isFinite(Number(f?.adults)) ? Math.max(0, Number(f.adults)) : DEFAULT_FAMILIES[idx].adults,
+        kids: Number.isFinite(Number(f?.kids)) ? Math.max(0, Number(f.kids)) : DEFAULT_FAMILIES[idx].kids
+      }));
+    }
 
     function loadState() {
+      const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_STATE);
+        if (!raw) return base;
         const parsed = JSON.parse(raw);
-        if (!parsed.coverPhoto || parsed.coverPhoto === 'image_bcf6bf.jpg' || parsed.coverPhoto === 'image_bcfa3d.jpg') {
-          parsed.coverPhoto = DEFAULT_COVER_IMAGE;
-        }
-        return { ...structuredClone(DEFAULT_STATE), ...parsed };
+        if (!parsed || typeof parsed !== 'object') return base;
+
+        const merged = { ...base, ...parsed };
+        merged.heroLayout = parsed.heroLayout === 'overlay' ? 'overlay' : 'split';
+        merged.families = sanitizeFamilies(parsed.families);
+        merged.checkin = (typeof parsed.checkin === 'string' && parsed.checkin.trim()) ? parsed.checkin.trim() : base.checkin;
+        merged.checkout = (typeof parsed.checkout === 'string' && parsed.checkout.trim()) ? parsed.checkout.trim() : base.checkout;
+        merged.coverPhoto = (typeof parsed.coverPhoto === 'string' && parsed.coverPhoto.trim() && !parsed.coverPhoto.includes('image_bcf6bf') && !parsed.coverPhoto.includes('image_bcfa3d'))
+          ? parsed.coverPhoto.trim()
+          : DEFAULT_COVER_IMAGE;
+        merged.carChecks = Array.isArray(parsed.carChecks) && parsed.carChecks.length ? parsed.carChecks : base.carChecks;
+        merged.itinerary = Array.isArray(parsed.itinerary) && parsed.itinerary.length ? parsed.itinerary : base.itinerary;
+        merged.meals = Array.isArray(parsed.meals) && parsed.meals.length ? parsed.meals : base.meals;
+        merged.groceries = Array.isArray(parsed.groceries) ? parsed.groceries : base.groceries;
+        merged.supplies = Array.isArray(parsed.supplies) ? parsed.supplies : base.supplies;
+        merged.expenses = Array.isArray(parsed.expenses) ? parsed.expenses : base.expenses;
+        return merged;
       } catch {
-        return structuredClone(DEFAULT_STATE);
+        return base;
       }
     }
+
+    let state = loadState();
 
     function saveState() {
       try {
@@ -1041,10 +1070,16 @@
       }
     }
 
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
     function showToast(msg, icon = '🎄') {
       const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      document.getElementById('toast-icon').textContent = icon;
+      if (!toast) return;
+      setText('toast-msg', msg);
+      setText('toast-icon', icon);
       toast.classList.remove('hidden');
       requestAnimationFrame(() => {
         toast.classList.remove('translate-y-4', 'opacity-0');
@@ -1056,15 +1091,7 @@
       }, 2800);
     }
 
-    function navigateTo(pageId) {
-      state.activePage = pageId;
-      saveState();
-
-      ['home', 'cabin', 'itinerary', 'food', 'celebrations'].forEach((id) => {
-        const el = document.getElementById(`page-${id}`);
-        if (el) el.classList.toggle('hidden', id !== pageId);
-      });
-
+    function applyNavTabs(pageId) {
       document.querySelectorAll('.page-tab').forEach((btn) => {
         const active = btn.dataset.pageTab === pageId;
         btn.className = active
@@ -1078,7 +1105,18 @@
           ? 'mobile-tab flex flex-col items-center py-1 px-2.5 rounded-xl text-[10px] font-bold bg-cranberry text-parchment border border-champagne/50'
           : 'mobile-tab flex flex-col items-center py-1 px-2.5 rounded-xl text-[10px] font-semibold text-parchment/80';
       });
+    }
 
+    function navigateTo(pageId) {
+      state.activePage = pageId;
+      saveState();
+
+      ['home', 'cabin', 'itinerary', 'food', 'celebrations'].forEach((id) => {
+        const el = document.getElementById(`page-${id}`);
+        if (el) el.classList.toggle('hidden', id !== pageId);
+      });
+
+      applyNavTabs(pageId);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1086,7 +1124,8 @@
       state.activeFoodTab = tab;
       saveState();
       ['meals', 'groceries', 'supplies'].forEach((t) => {
-        document.getElementById(`food-panel-${t}`).classList.toggle('hidden', t !== tab);
+        const panel = document.getElementById(`food-panel-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== tab);
       });
       document.querySelectorAll('.food-tab').forEach((btn) => {
         const active = btn.dataset.foodTab === tab;
@@ -1124,22 +1163,29 @@
 
     function renderAll() {
       const isSplit = state.heroLayout !== 'overlay';
-      document.getElementById('hero-layout-overlay').classList.toggle('hidden', isSplit);
-      document.getElementById('hero-layout-split').classList.toggle('hidden', !isSplit);
+      const overlayEl = document.getElementById('hero-layout-overlay');
+      const splitEl = document.getElementById('hero-layout-split');
+      if (overlayEl) overlayEl.classList.toggle('hidden', isSplit);
+      if (splitEl) splitEl.classList.toggle('hidden', !isSplit);
 
-      if (state.coverPhoto) {
-        document.getElementById('hero-cover-photo').src = state.coverPhoto;
-        document.getElementById('hero-split-photo').src = state.coverPhoto;
-      }
+      const photoSrc = state.coverPhoto || DEFAULT_COVER_IMAGE;
+      const heroImg = document.getElementById('hero-cover-photo');
+      const splitImg = document.getElementById('hero-split-photo');
+      if (heroImg && heroImg.getAttribute('src') !== photoSrc) heroImg.src = photoSrc;
+      if (splitImg && splitImg.getAttribute('src') !== photoSrc) splitImg.src = photoSrc;
 
-      document.getElementById('display-cabin-name').textContent = state.cabinName;
-      document.getElementById('display-address').textContent = state.address;
-      document.getElementById('display-checkin').textContent = state.checkin;
-      document.getElementById('display-checkout').textContent = state.checkout;
-      document.getElementById('display-wifi').textContent = state.wifi;
-      document.getElementById('display-doorcode').textContent = state.doorcode;
+      setText('header-subtitle', `5-Family Holiday Retreat • Arnold, CA • ${state.checkin} • ${state.checkout}`);
+      setText('roster-timing-footer', `🌲 ${state.checkin} • ${state.checkout}`);
 
-      document.getElementById('maps-link-btn').href = `https://maps.google.com/?q=${encodeURIComponent(state.address)}`;
+      setText('display-cabin-name', state.cabinName);
+      setText('display-address', state.address);
+      setText('display-checkin', state.checkin);
+      setText('display-checkout', state.checkout);
+      setText('display-wifi', state.wifi);
+      setText('display-doorcode', state.doorcode);
+
+      const mapsBtn = document.getElementById('maps-link-btn');
+      if (mapsBtn) mapsBtn.href = `https://maps.google.com/?q=${encodeURIComponent(state.address)}`;
       if (state.airbnbUrl) document.getElementById('airbnb-link-btn').href = state.airbnbUrl;
       if (state.splitwiseUrl) document.getElementById('splitwise-link-btn').href = state.splitwiseUrl;
       if (state.photosUrl) document.getElementById('photos-link-btn').href = state.photosUrl;
@@ -1147,20 +1193,21 @@
       const totalAdults = state.families.reduce((s, f) => s + (Number(f.adults) || 0), 0);
       const totalKids = state.families.reduce((s, f) => s + (Number(f.kids) || 0), 0);
       const totalGuests = totalAdults + totalKids;
-      document.getElementById('roster-headcount-summary').textContent =
-        `${totalAdults} Adults • ${totalKids} Kids • ${totalGuests} Total Guests`;
-      const mealBadge = document.getElementById('meal-guest-badge');
-      if (mealBadge) mealBadge.textContent = `${totalGuests} Guests Planned`;
+      setText('roster-headcount-summary', `${totalAdults} Adults • ${totalKids} Kids • ${totalGuests} Total Guests`);
+      setText('meal-guest-badge', `${totalGuests} Guests Planned`);
 
-      document.getElementById('home-roster-list').innerHTML = state.families.map((f, idx) => `
-        <div class="flex items-center justify-between bg-white rounded-2xl px-3.5 py-2.5 border border-parchment-border text-xs">
-          <div class="flex items-center gap-2.5">
-            <span class="w-6 h-6 rounded-full ${idx % 2 === 0 ? 'bg-cranberry' : 'bg-evergreen'} text-parchment font-bold flex items-center justify-center text-[11px]">${idx + 1}</span>
-            <span class="font-bold text-evergreen">${escapeHtml(f.name)}</span>
+      const rosterEl = document.getElementById('home-roster-list');
+      if (rosterEl) {
+        rosterEl.innerHTML = state.families.map((f, idx) => `
+          <div class="flex items-center justify-between bg-white rounded-2xl px-3.5 py-2.5 border border-parchment-border text-xs">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full ${idx % 2 === 0 ? 'bg-cranberry' : 'bg-evergreen'} text-parchment font-bold flex items-center justify-center text-[11px]">${idx + 1}</span>
+              <span class="font-bold text-evergreen">${escapeHtml(f.name)}</span>
+            </div>
+            <span class="text-cranberry font-bold">${f.adults} ${Number(f.adults) === 1 ? 'Adult' : 'Adults'} • ${f.kids} ${Number(f.kids) === 1 ? 'Kid' : 'Kids'}</span>
           </div>
-          <span class="text-cranberry font-bold">${f.adults} ${Number(f.adults) === 1 ? 'Adult' : 'Adults'} • ${f.kids} ${Number(f.kids) === 1 ? 'Kid' : 'Kids'}</span>
-        </div>
-      `).join('');
+        `).join('');
+      }
 
       const optionsHtml = state.families.map((f, i) => `<option value="${i}">${escapeHtml(f.name)}</option>`).join('');
       ['groc-owner', 'supp-owner', 'exp-payer'].forEach((id) => {
@@ -1174,14 +1221,27 @@
       renderGroceries();
       renderSupplies();
       renderExpenses();
-      navigateTo(state.activePage || 'home');
-      switchFoodTab(state.activeFoodTab || 'meals');
+
+      const pageId = state.activePage || 'home';
+      ['home', 'cabin', 'itinerary', 'food', 'celebrations'].forEach((id) => {
+        const el = document.getElementById(`page-${id}`);
+        if (el) el.classList.toggle('hidden', id !== pageId);
+      });
+      applyNavTabs(pageId);
+
+      const foodTab = state.activeFoodTab || 'meals';
+      ['meals', 'groceries', 'supplies'].forEach((t) => {
+        const panel = document.getElementById(`food-panel-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== foodTab);
+      });
     }
 
     function renderCarChecklist() {
       const doneCount = state.carChecks.filter((c) => c.done).length;
-      document.getElementById('car-check-count').textContent = `${doneCount} / ${state.carChecks.length} Checked`;
-      document.getElementById('car-checklist').innerHTML = state.carChecks.map((c) => `
+      setText('car-check-count', `${doneCount} / ${state.carChecks.length} Checked`);
+      const el = document.getElementById('car-checklist');
+      if (!el) return;
+      el.innerHTML = state.carChecks.map((c) => `
         <label class="flex items-center gap-2 bg-parchment px-3 py-2 rounded-xl border border-parchment-border cursor-pointer">
           <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleCarCheck('${c.id}')" class="accent-cranberry rounded" />
           <span class="${c.done ? 'line-through text-evergreen-soft' : 'text-pineink'}">${escapeHtml(c.label)}</span>
@@ -1211,6 +1271,7 @@
         : state.itinerary.filter((i) => i.day === state.activeDayFilter);
 
       const listEl = document.getElementById('itinerary-list');
+      if (!listEl) return;
       if (!items.length) {
         listEl.innerHTML = `<p class="text-xs text-evergreen-soft italic p-4 bg-parchment rounded-2xl">No events for ${state.activeDayFilter} yet—add one above!</p>`;
         return;
@@ -1252,6 +1313,7 @@
 
     function renderMeals() {
       const tbody = document.getElementById('meal-table-body');
+      if (!tbody) return;
       tbody.innerHTML = state.meals.map((m) => `
         <tr>
           <td class="py-3 px-3 font-bold text-evergreen whitespace-nowrap">${escapeHtml(m.slot)}</td>
@@ -1286,8 +1348,10 @@
 
     function renderGroceries() {
       const done = state.groceries.filter((g) => g.done).length;
-      document.getElementById('grocery-progress-text').textContent = `${done} of ${state.groceries.length} items checked off`;
-      document.getElementById('grocery-list').innerHTML = state.groceries.map((g) => `
+      setText('grocery-progress-text', `${done} of ${state.groceries.length} items checked off`);
+      const el = document.getElementById('grocery-list');
+      if (!el) return;
+      el.innerHTML = state.groceries.map((g) => `
         <div class="flex items-center justify-between gap-2 bg-white rounded-2xl px-3.5 py-2.5 border border-parchment-border text-xs">
           <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
             <input type="checkbox" ${g.done ? 'checked' : ''} onchange="toggleGrocery('${g.id}')" class="accent-cranberry" />
@@ -1324,7 +1388,9 @@
     }
 
     function renderSupplies() {
-      document.getElementById('supplies-list').innerHTML = state.supplies.map((s) => `
+      const el = document.getElementById('supplies-list');
+      if (!el) return;
+      el.innerHTML = state.supplies.map((s) => `
         <div class="flex items-center justify-between gap-2 bg-white rounded-2xl px-3.5 py-2.5 border border-parchment-border text-xs">
           <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
             <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleSupply('${s.id}')" class="accent-evergreen" />
@@ -1358,4 +1424,272 @@
 
     function renderExpenses() {
       const total = state.expenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
-      const perFamily = total /
+      const perFamily = total / 5;
+      setText('exp-total-display', `$${total.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`);
+      setText('exp-per-family-display', `$${perFamily.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+
+      const el = document.getElementById('expense-list');
+      if (!el) return;
+      el.innerHTML = state.expenses.map((exp) => `
+        <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-2xl border border-parchment-border text-xs">
+          <div>
+            <p class="font-bold text-evergreen">${escapeHtml(exp.desc)}</p>
+            <p class="text-[11px] text-evergreen-soft">Paid by ${escapeHtml(familyName(exp.payerIdx))}</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-bold text-cranberry text-sm">$${Number(exp.amount).toFixed(2)}</span>
+            <button onclick="deleteExpense('${exp.id}')" class="text-cranberry hover:underline cursor-pointer">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addExpenseItem(e) {
+      e.preventDefault();
+      const desc = document.getElementById('exp-desc').value.trim();
+      const amount = parseFloat(document.getElementById('exp-amount').value);
+      const payerIdx = Number(document.getElementById('exp-payer').value);
+      if (!desc || isNaN(amount) || amount < 0) return;
+      state.expenses.push({ id: 'e_' + Date.now(), desc, amount, payerIdx });
+      saveState();
+      e.target.reset();
+      renderExpenses();
+      showToast('Expense added!', '💰');
+    }
+
+    function deleteExpense(id) {
+      state.expenses = state.expenses.filter((e) => e.id !== id);
+      saveState();
+      renderExpenses();
+    }
+
+    function openSetupModal() {
+      document.getElementById('setup-hero-layout').value = state.heroLayout || 'split';
+      document.getElementById('setup-cabin-name').value = state.cabinName;
+      document.getElementById('setup-address').value = state.address;
+      document.getElementById('setup-checkin').value = state.checkin;
+      document.getElementById('setup-checkout').value = state.checkout;
+      document.getElementById('setup-wifi').value = state.wifi;
+      document.getElementById('setup-doorcode').value = state.doorcode;
+      document.getElementById('setup-airbnb-url').value = state.airbnbUrl || '';
+      document.getElementById('setup-splitwise-url').value = state.splitwiseUrl || '';
+      document.getElementById('setup-photos-url').value = state.photosUrl || '';
+
+      document.getElementById('setup-families-container').innerHTML = state.families.map((f, i) => `
+        <div class="grid grid-cols-12 gap-2 items-center bg-parchment p-2.5 rounded-xl border border-parchment-border">
+          <input type="text" id="fam-name-${i}" value="${escapeAttr(f.name)}" class="col-span-6 px-2.5 py-1.5 rounded-lg bg-white border border-parchment-border text-xs font-semibold" />
+          <input type="number" min="0" id="fam-adults-${i}" value="${f.adults}" class="col-span-3 px-2 py-1.5 rounded-lg bg-white border border-parchment-border text-xs" placeholder="Adults" />
+          <input type="number" min="0" id="fam-kids-${i}" value="${f.kids}" class="col-span-3 px-2 py-1.5 rounded-lg bg-white border border-parchment-border text-xs" placeholder="Kids" />
+        </div>
+      `).join('');
+
+      document.getElementById('setup-modal').classList.remove('hidden');
+    }
+
+    function closeSetupModal() {
+      document.getElementById('setup-modal').classList.add('hidden');
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.coverPhoto = reader.result;
+        saveState();
+        renderAll();
+        showToast('Cover photo updated!', '🖼️');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCoverPhoto() {
+      state.coverPhoto = DEFAULT_COVER_IMAGE;
+      saveState();
+      renderAll();
+      showToast('Restored default snowy window cover!', '🎄');
+    }
+
+    function saveSetupModal() {
+      state.heroLayout = document.getElementById('setup-hero-layout').value === 'overlay' ? 'overlay' : 'split';
+      state.cabinName = document.getElementById('setup-cabin-name').value.trim() || DEFAULT_STATE.cabinName;
+      state.address = document.getElementById('setup-address').value.trim() || DEFAULT_STATE.address;
+      state.checkin = document.getElementById('setup-checkin').value.trim() || DEFAULT_STATE.checkin;
+      state.checkout = document.getElementById('setup-checkout').value.trim() || DEFAULT_STATE.checkout;
+      state.wifi = document.getElementById('setup-wifi').value.trim() || DEFAULT_STATE.wifi;
+      state.doorcode = document.getElementById('setup-doorcode').value.trim() || DEFAULT_STATE.doorcode;
+      state.airbnbUrl = document.getElementById('setup-airbnb-url').value.trim();
+      state.splitwiseUrl = document.getElementById('setup-splitwise-url').value.trim();
+      state.photosUrl = document.getElementById('setup-photos-url').value.trim();
+
+      state.families = state.families.map((f, i) => ({
+        name: document.getElementById(`fam-name-${i}`).value.trim() || DEFAULT_FAMILIES[i].name,
+        adults: Math.max(0, parseInt(document.getElementById(`fam-adults-${i}`).value, 10) || 0),
+        kids: Math.max(0, parseInt(document.getElementById(`fam-kids-${i}`).value, 10) || 0)
+      }));
+
+      saveState();
+      closeSetupModal();
+      renderAll();
+      showToast('Trip details & layout saved!', '✨');
+    }
+
+    function openShareModal() {
+      const lines = [
+        '🎄 CHRISTMAS IN THE MOUNTAINS 2026',
+        `📍 Arnold, CA • ${state.checkin} • ${state.checkout} • 5 Families`,
+        `🏡 Cabin: ${state.cabinName} (${state.address})`,
+        `📶 Wi-Fi: ${state.wifi} | 🔑 Door: ${state.doorcode}`,
+        '',
+        `👨‍👩‍👧‍👦 Families (9 Adults • 6 Kids • 15 Total): ${state.families.map((f) => `${f.name} (${f.adults}A/${f.kids}K)`).join(', ')}`,
+        '🛷 Snow Day: Dec 26 — Snow Tubing & Snow Play',
+        '🎁 Holiday: White Elephant ($25 limit) & Fireside Games'
+      ];
+      if (state.airbnbUrl) lines.push(`Airbnb: ${state.airbnbUrl}`);
+      if (state.splitwiseUrl) lines.push(`Splitwise: ${state.splitwiseUrl}`);
+      if (state.photosUrl) lines.push(`Photos: ${state.photosUrl}`);
+
+      document.getElementById('share-summary-box').value = lines.join('\n');
+      document.getElementById('share-modal').classList.remove('hidden');
+    }
+
+    function closeShareModal() {
+      document.getElementById('share-modal').classList.add('hidden');
+    }
+
+    function copyShareSummary() {
+      const text = document.getElementById('share-summary-box').value;
+      navigator.clipboard?.writeText(text);
+      showToast('Trip summary copied to clipboard!', '📋');
+    }
+
+    function exportTripJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'christmas-in-the-mountains-2026.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded trip JSON backup!', '⬇️');
+    }
+
+    function importTripJson(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...imported, families: sanitizeFamilies(imported.families) };
+          saveState();
+          renderAll();
+          closeShareModal();
+          showToast('Trip data imported!', '⬆️');
+        } catch {
+          showToast('Invalid JSON file', '⚠️');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      renderAll();
+      closeShareModal();
+      showToast('Reset to default trip template!', '🎄');
+    }
+
+    function updateCountdown() {
+      const target = new Date('2026-12-24T11:00:00').getTime();
+      const diff = Math.max(0, target - Date.now());
+      const days = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      const hours = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+      const mins = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+      const secs = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+
+      const map = [
+        ['cd-days', days], ['cd-hours', hours], ['cd-mins', mins], ['cd-secs', secs],
+        ['cd-split-days', days], ['cd-split-hours', hours], ['cd-split-mins', mins], ['cd-split-secs', secs]
+      ];
+      for (const [id, val] of map) {
+        setText(id, val);
+      }
+    }
+
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let flakes = [];
+
+    function resizeSnow() {
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initSnow() {
+      if (!canvas) return;
+      resizeSnow();
+      flakes = Array.from({ length: 55 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.8 + 1,
+        d: Math.random() * 1 + 0.4,
+        drift: Math.random() * 0.6 - 0.3
+      }));
+    }
+
+    function drawSnow() {
+      if (!canvas || !ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!state.snowEnabled) return;
+      ctx.fillStyle = 'rgba(255, 253, 248, 0.78)';
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+
+      for (const f of flakes) {
+        f.y += f.d;
+        f.x += f.drift;
+        if (f.y > canvas.height) {
+          f.y = -6;
+          f.x = Math.random() * canvas.width;
+        }
+        if (f.x > canvas.width) f.x = 0;
+        if (f.x < 0) f.x = canvas.width;
+      }
+    }
+
+    function toggleSnowfall() {
+      state.snowEnabled = !state.snowEnabled;
+      saveState();
+      setText('snow-status', state.snowEnabled ? 'On' : 'Off');
+      showToast(state.snowEnabled ? 'Gentle snowfall enabled!' : 'Snowfall paused', '❄️');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? '').replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('resize', resizeSnow);
+    initSnow();
+    setText('snow-status', state.snowEnabled ? 'On' : 'Off');
+    renderAll();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    setInterval(drawSnow, 33);
+  </script>
+</body>
+</html>
