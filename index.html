@@ -58,7 +58,7 @@
   <div class="bg-cranberry-dark text-parchment text-xs py-2 px-4 border-b border-champagne/40">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <span class="font-semibold">Arnold, CA • Dec 24–27, 2026 • 11:00 AM – 4:00 PM • 5 Families</span>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <a
           href="https://docs.google.com/spreadsheets/d/1y7pkhn2VGQ7qx0muM09VzwVzAP9_dIzmcaYColark3Y/edit?gid=1634336628#gid=1634336628"
           target="_blank"
@@ -182,12 +182,12 @@
           </button>
           <button type="button" data-nav="food" class="festive-card-crimson rounded-3xl p-5 text-left hover:border-evergreen transition cursor-pointer">
             <h3 class="font-serif text-xl font-bold text-cranberry">Food, Groceries & Sign-Up Sheet</h3>
-            <p class="text-xs text-pineink/80 mt-1">Each family prepares a meal for everyone, plus shared grocery & sign-up sheet.</p>
+            <p class="text-xs text-pineink/80 mt-1">Each family prepares a meal for everyone, plus editable menus & sign-up sheet.</p>
             <span class="text-xs font-bold text-evergreen mt-3 inline-block">Open Food & Packing →</span>
           </button>
           <button type="button" data-nav="celebrations" class="festive-card rounded-3xl p-5 text-left hover:border-cranberry transition cursor-pointer">
-            <h3 class="font-serif text-xl font-bold text-evergreen">Celebrations & Splitwise</h3>
-            <p class="text-xs text-evergreen-soft mt-1">White Elephant ($25 limit), kids' gifts, matching PJs & expense split.</p>
+            <h3 class="font-serif text-xl font-bold text-evergreen">Celebrations, Splitwise & Photos</h3>
+            <p class="text-xs text-evergreen-soft mt-1">White Elephant ($25 limit), kids' gifts, matching PJs, Splitwise & Apple Album.</p>
             <span class="text-xs font-bold text-cranberry mt-3 inline-block">Open Celebrations →</span>
           </button>
         </div>
@@ -229,7 +229,7 @@
         <div class="flex flex-wrap gap-2" id="day-filters"></div>
         <form id="itin-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-parchment p-3 rounded-2xl border border-parchment-border">
           <select id="itin-day" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs font-bold">
-            <option>Dec 24</option><option>Dec 25</option><option selected>Dec 26</option><option>Dec 27</option>
+            <option selected>Dec 24</option><option>Dec 25</option><option>Dec 26</option><option>Dec 27</option>
           </select>
           <input id="itin-time" type="text" value="11:00 AM – 4:00 PM" required class="sm:col-span-3 px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs" />
           <input id="itin-title" type="text" placeholder="Activity title..." required class="sm:col-span-5 px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs" />
@@ -244,7 +244,7 @@
       <div class="banner-grad text-parchment rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 class="font-serif text-3xl font-bold">Food, Groceries & Sign-Up Sheet</h2>
-          <p class="text-xs sm:text-sm text-champagne-light mt-1">Plan: each family prepares a meal for everyone • Dec 24–27, 2026 • 11:00 AM – 4:00 PM</p>
+          <p class="text-xs sm:text-sm text-champagne-light mt-1">Each family prepares a meal for everyone • Dec 24: Dinner • Dec 25: Breakfast–Brunch & Dinner • Dec 26: Breakfast & Dinner • Dec 27: Brunch</p>
         </div>
         <a
           href="https://docs.google.com/spreadsheets/d/1y7pkhn2VGQ7qx0muM09VzwVzAP9_dIzmcaYColark3Y/edit?gid=1634336628#gid=1634336628"
@@ -259,7 +259,7 @@
       <div class="festive-card rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
         <div>
           <p class="font-bold text-evergreen">Shared Sign-Up Sheet (Meals & Groceries)</p>
-          <p class="text-xs text-evergreen-soft">Each family prepares a meal for everyone—use the Google Sheet to coordinate meal slots and grocery sign-ups.</p>
+          <p class="text-xs text-evergreen-soft">Edit menus directly below or open the shared Google Sheet to sign up for meals and groceries.</p>
         </div>
         <a
           href="https://docs.google.com/spreadsheets/d/1y7pkhn2VGQ7qx0muM09VzwVzAP9_dIzmcaYColark3Y/edit?gid=1634336628#gid=1634336628"
@@ -267,15 +267,47 @@
           rel="noopener"
           class="px-3.5 py-2 rounded-xl bg-evergreen text-parchment font-bold text-xs hover:bg-evergreen-mid transition"
         >
-          Trip_planning_2026 Sheet ↗
+          Meals & Groceries Sheet ↗
         </a>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 festive-card rounded-3xl p-6 space-y-3">
-          <h3 class="font-serif text-2xl font-bold text-evergreen">Meal Rotation (Each Family Prepares for Everyone)</h3>
+        <div class="lg:col-span-7 festive-card rounded-3xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-serif text-2xl font-bold text-evergreen">Meal Rotation (Each Family Prepares for Everyone)</h3>
+            <span class="text-[11px] font-bold text-cranberry">Menus & families are editable</span>
+          </div>
+
+          <form id="meal-add-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-parchment p-3 rounded-2xl border border-parchment-border text-xs">
+            <input
+              id="meal-slot-in"
+              type="text"
+              placeholder="Day & meal (e.g., Dec 27 • Dinner)"
+              required
+              class="sm:col-span-4 px-2.5 py-2 rounded-xl bg-white border border-parchment-border"
+            />
+            <select
+              id="meal-fam-in"
+              class="sm:col-span-3 px-2 py-2 rounded-xl bg-white border border-parchment-border font-bold text-evergreen"
+            ></select>
+            <input
+              id="meal-menu-in"
+              type="text"
+              placeholder="Menu for everyone..."
+              required
+              class="sm:col-span-3 px-2.5 py-2 rounded-xl bg-white border border-parchment-border"
+            />
+            <button
+              type="submit"
+              class="sm:col-span-2 px-2.5 py-2 rounded-xl bg-evergreen text-parchment font-bold cursor-pointer"
+            >
+              + Slot
+            </button>
+          </form>
+
           <div id="meal-list" class="space-y-2.5"></div>
         </div>
+
         <div class="lg:col-span-5 festive-card-crimson rounded-3xl p-6 space-y-3">
           <h3 class="font-serif text-2xl font-bold text-cranberry">Shared Groceries</h3>
           <form id="groc-form" class="flex gap-2">
@@ -289,10 +321,33 @@
 
     <!-- 5. CELEBRATIONS & PHOTOS -->
     <section id="page-celebrations" class="subpage hidden space-y-6">
-      <div class="banner-grad text-parchment rounded-3xl p-6">
-        <h2 class="font-serif text-3xl font-bold">Celebrations, Splitwise & Photos</h2>
-        <p class="text-xs sm:text-sm text-champagne-light mt-1">Dec 24–27, 2026 • 11:00 AM – 4:00 PM • Holiday traditions & expense split</p>
+      <div class="banner-grad text-parchment rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-serif text-3xl font-bold">Celebrations, Splitwise & Photos</h2>
+          <p class="text-xs sm:text-sm text-champagne-light mt-1">Dec 24–27, 2026 • 11:00 AM – 4:00 PM • Holiday traditions, expenses & shared album</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a
+            id="link-splitwise-banner"
+            href="https://secure.splitwise.com/"
+            target="_blank"
+            rel="noopener"
+            class="px-4 py-2.5 rounded-xl bg-champagne text-espresso font-bold text-xs sm:text-sm hover:bg-champagne-light transition text-center"
+          >
+            Open Splitwise ↗
+          </a>
+          <a
+            id="link-apple-album-banner"
+            href="https://www.icloud.com/photos/"
+            target="_blank"
+            rel="noopener"
+            class="px-4 py-2.5 rounded-xl bg-white text-evergreen font-bold text-xs sm:text-sm hover:bg-parchment transition text-center"
+          >
+            Apple Shared Album ↗
+          </a>
+        </div>
       </div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="festive-card-crimson rounded-3xl p-6 space-y-3 text-xs sm:text-sm">
           <h3 class="font-serif text-2xl font-bold text-cranberry">Holiday Celebrations</h3>
@@ -311,10 +366,54 @@
             <p class="font-bold text-cranberry"> Pajamas & Christmas Eve Fun</p>
             <p class="text-xs text-evergreen-soft mt-1">Please bring family matching PJs if you have for Xmas Eve fun.</p>
           </div>
+
+          <div class="p-3.5 rounded-2xl bg-white border border-parchment-border space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-bold text-evergreen">📸 Shared Apple Photos Album</p>
+              <a
+                id="link-apple-album-card"
+                href="https://www.icloud.com/photos/"
+                target="_blank"
+                rel="noopener"
+                class="text-xs font-bold text-cranberry underline"
+              >
+                Open Album ↗
+              </a>
+            </div>
+            <p class="text-xs text-evergreen-soft">Paste your sharable Apple Photos / iCloud album link once created so everyone can view and add photos.</p>
+            <input
+              id="in-apple-album"
+              type="url"
+              placeholder="Paste Apple Shared Album URL (https://www.icloud.com/sharedalbum/...)"
+              class="w-full px-3 py-2 rounded-xl bg-parchment/70 border border-parchment-border text-xs text-evergreen focus:bg-white focus:outline-none focus:border-cranberry"
+            />
+          </div>
         </div>
 
-        <div class="festive-card rounded-3xl p-6 space-y-3 text-xs sm:text-sm">
-          <h3 class="font-serif text-2xl font-bold text-evergreen">5-Family Split Calculator</h3>
+        <div class="festive-card rounded-3xl p-6 space-y-4 text-xs sm:text-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-2xl font-bold text-evergreen">Expenses & Splitwise</h3>
+            <a
+              id="link-splitwise-card"
+              href="https://secure.splitwise.com/"
+              target="_blank"
+              rel="noopener"
+              class="px-3 py-1.5 rounded-xl bg-evergreen text-parchment font-bold text-xs hover:bg-evergreen-mid transition"
+            >
+              Splitwise ↗
+            </a>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-parchment/80 border border-parchment-border space-y-1.5">
+            <label for="in-splitwise" class="block text-xs font-bold text-evergreen">Splitwise Link</label>
+            <input
+              id="in-splitwise"
+              type="url"
+              placeholder="Paste Splitwise link (https://www.splitwise.com/...)"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs text-evergreen focus:outline-none focus:border-cranberry"
+            />
+          </div>
+
           <p><strong>Total:</strong> <span id="exp-total" class="font-bold text-evergreen">$0.00</span> • <strong>Per Family (÷5):</strong> <span id="exp-each" class="font-bold text-cranberry">$0.00</span></p>
           <form id="exp-form" class="flex gap-2">
             <input id="exp-desc" type="text" placeholder="Expense..." required class="flex-1 px-3 py-2 rounded-xl bg-white border border-parchment-border text-xs" />
@@ -347,7 +446,7 @@
   </div>
 
   <script>
-    const KEY = 'xmas_arnold_2026_clean_v3';
+    const KEY = 'xmas_arnold_2026_final_v1';
     const DEFAULT_FAMILIES = [
       { name: 'Kashmira & Family', adults: 2, kids: 1 },
       { name: 'Jai & Family', adults: 2, kids: 1 },
@@ -365,18 +464,22 @@
       dates: 'Dec 24–27, 2026 • 11:00 AM – 4:00 PM',
       wifi: 'PonderosaGuest / Snow2026!',
       doorcode: '#2426 (Front Door)',
+      splitwiseUrl: 'https://secure.splitwise.com/',
+      appleAlbumUrl: 'https://www.icloud.com/photos/',
       families: DEFAULT_FAMILIES.map((f) => ({ ...f })),
       itinerary: [
-        { id: '1', day: 'Dec 24', time: '11:00 AM – 4:00 PM', title: 'Day 1 Gathering & Cocoa Welcome' },
-        { id: '2', day: 'Dec 25', time: '11:00 AM – 4:00 PM', title: 'Christmas Day Brunch, Gifts & Games' },
-        { id: '3', day: 'Dec 26', time: '11:00 AM – 4:00 PM', title: 'Snow Tubing & Family Snow Play' },
-        { id: '4', day: 'Dec 27', time: '11:00 AM – 4:00 PM', title: 'Final Day Hangout & Wrap-Up' }
+        { id: '1', day: 'Dec 24', time: 'Post arrival', title: 'Christmas Eve celebration post arrival' },
+        { id: '2', day: 'Dec 25', time: '11:00 AM – 4:00 PM', title: 'Christmas Day Breakfast–Brunch, Gifts & Dinner' },
+        { id: '3', day: 'Dec 26', time: '11:00 AM – 4:00 PM', title: 'Breakfast, Snow Tubing & Dinner' },
+        { id: '4', day: 'Dec 27', time: '11:00 AM – 4:00 PM', title: 'Brunch & Wrap-Up' }
       ],
       meals: [
-        { id: 'm1', slot: 'Dec 24 • 11:00 AM – 4:00 PM', famIdx: 0, menu: 'Meal for everyone — winter soup, bread & pasta' },
-        { id: 'm2', slot: 'Dec 25 • 11:00 AM – 4:00 PM', famIdx: 1, menu: 'Meal for everyone — holiday brunch & sides' },
-        { id: 'm3', slot: 'Dec 26 • 11:00 AM – 4:00 PM', famIdx: 2, menu: 'Meal for everyone — chili, hot cocoa & snacks' },
-        { id: 'm4', slot: 'Dec 27 • 11:00 AM – 4:00 PM', famIdx: 3, menu: 'Meal for everyone — brunch bites & pastries' }
+        { id: 'm1', slot: 'Dec 24 • Dinner', famIdx: 0, menu: 'winter soup, bread & pasta' },
+        { id: 'm2', slot: 'Dec 25 • Breakfast–Brunch', famIdx: 1, menu: 'holiday brunch & sides' },
+        { id: 'm3', slot: 'Dec 25 • Dinner', famIdx: 2, menu: 'Add dinner menu for everyone...' },
+        { id: 'm4', slot: 'Dec 26 • Breakfast', famIdx: 3, menu: 'chili, hot cocoa & snacks' },
+        { id: 'm5', slot: 'Dec 26 • Dinner', famIdx: 4, menu: 'Add dinner menu for everyone...' },
+        { id: 'm6', slot: 'Dec 27 • Brunch', famIdx: 0, menu: 'brunch bites & pastries' }
       ],
       groceries: [
         { id: 'g1', name: 'Hot cocoa & marshmallows', done: false },
@@ -395,6 +498,9 @@
         const merged = { ...base, ...raw };
         if (!Array.isArray(merged.families) || merged.families.length !== 5) {
           merged.families = DEFAULT_FAMILIES.map((f) => ({ ...f }));
+        }
+        if (!Array.isArray(merged.meals) || merged.meals.length === 0) {
+          merged.meals = JSON.parse(JSON.stringify(DEFAULT_STATE.meals));
         }
         return merged;
       } catch {
@@ -425,6 +531,19 @@
       });
     }
 
+    function syncExternalLinks() {
+      const swUrl = (state.splitwiseUrl || 'https://secure.splitwise.com/').trim();
+      const albumUrl = (state.appleAlbumUrl || 'https://www.icloud.com/photos/').trim();
+      ['link-splitwise-banner', 'link-splitwise-card'].forEach((id) => {
+        const a = document.getElementById(id);
+        if (a) a.href = swUrl;
+      });
+      ['link-apple-album-banner', 'link-apple-album-card'].forEach((id) => {
+        const a = document.getElementById(id);
+        if (a) a.href = albumUrl;
+      });
+    }
+
     function render() {
       document.getElementById('cab-name').textContent = state.cabinName;
       document.getElementById('cab-addr').textContent = state.address;
@@ -432,6 +551,12 @@
       document.getElementById('cab-wifi').textContent = state.wifi;
       document.getElementById('cab-code').textContent = state.doorcode;
       document.getElementById('snow-label').textContent = state.snow ? 'On' : 'Off';
+
+      syncExternalLinks();
+      const swInput = document.getElementById('in-splitwise');
+      if (swInput && document.activeElement !== swInput) swInput.value = state.splitwiseUrl || '';
+      const albumInput = document.getElementById('in-apple-album');
+      if (albumInput && document.activeElement !== albumInput) albumInput.value = state.appleAlbumUrl || '';
 
       const adults = state.families.reduce((a, b) => a + (+b.adults || 0), 0);
       const kids = state.families.reduce((a, b) => a + (+b.kids || 0), 0);
@@ -443,6 +568,10 @@
           <span class="font-bold text-cranberry">${f.adults}A • ${f.kids}K</span>
         </div>
       `).join('');
+
+      document.getElementById('meal-fam-in').innerHTML = state.families
+        .map((f, idx) => `<option value="${idx}">${esc(f.name)}</option>`)
+        .join('');
 
       const days = ['ALL', 'Dec 24', 'Dec 25', 'Dec 26', 'Dec 27'];
       document.getElementById('day-filters').innerHTML = days.map((d) => `
@@ -458,11 +587,26 @@
       `).join('');
 
       document.getElementById('meal-list').innerHTML = state.meals.map((m) => `
-        <div class="flex flex-wrap justify-between items-center gap-2 bg-white px-3.5 py-2.5 rounded-2xl border border-parchment-border text-xs">
-          <span class="font-bold text-evergreen">${esc(m.slot)} — ${esc(m.menu)}</span>
-          <select data-meal-id="${m.id}" class="meal-sel px-2.5 py-1 rounded-lg bg-parchment border border-parchment-border font-bold text-cranberry">
-            ${state.families.map((f, idx) => `<option value="${idx}" ${+m.famIdx === idx ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}
-          </select>
+        <div class="bg-white p-3.5 rounded-2xl border border-parchment-border text-xs space-y-2">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <span class="font-bold text-cranberry">${esc(m.slot)} — Meal for everyone</span>
+            <div class="flex items-center gap-1.5">
+              <select data-meal-id="${m.id}" class="meal-sel px-2.5 py-1 rounded-lg bg-parchment border border-parchment-border font-bold text-evergreen">
+                ${state.families.map((f, idx) => `<option value="${idx}" ${+m.famIdx === idx ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}
+              </select>
+              <button type="button" data-del-meal="${m.id}" class="px-2 py-1 rounded-lg text-cranberry font-bold hover:bg-cranberry-tint cursor-pointer" title="Remove meal slot">✕</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold text-evergreen-soft shrink-0">Menu:</span>
+            <input
+              type="text"
+              data-meal-menu-id="${m.id}"
+              value="${esc(m.menu)}"
+              placeholder="Enter menu for everyone..."
+              class="meal-menu-in flex-1 px-2.5 py-1.5 rounded-xl bg-parchment/70 border border-parchment-border text-evergreen font-medium focus:bg-white focus:outline-none focus:border-cranberry"
+            />
+          </div>
         </div>
       `).join('');
 
@@ -502,6 +646,34 @@
         save();
         render();
       }
+
+      const delMeal = e.target.closest('[data-del-meal]');
+      if (delMeal) {
+        state.meals = state.meals.filter((x) => x.id !== delMeal.dataset.delMeal);
+        save();
+        render();
+        toast('Meal slot removed');
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target.classList.contains('meal-menu-in')) {
+        const m = state.meals.find((x) => x.id === e.target.dataset.mealMenuId);
+        if (m) {
+          m.menu = e.target.value;
+          save();
+        }
+      }
+      if (e.target.id === 'in-splitwise') {
+        state.splitwiseUrl = e.target.value.trim();
+        save();
+        syncExternalLinks();
+      }
+      if (e.target.id === 'in-apple-album') {
+        state.appleAlbumUrl = e.target.value.trim();
+        save();
+        syncExternalLinks();
+      }
     });
 
     document.addEventListener('change', (e) => {
@@ -509,10 +681,34 @@
         const m = state.meals.find((x) => x.id === e.target.dataset.mealId);
         if (m) { m.famIdx = +e.target.value; save(); toast('Meal family updated'); }
       }
+      if (e.target.classList.contains('meal-menu-in')) {
+        toast('Menu saved');
+      }
+      if (e.target.id === 'in-splitwise') {
+        toast('Splitwise link saved');
+      }
+      if (e.target.id === 'in-apple-album') {
+        toast('Apple Shared Album link saved');
+      }
       if (e.target.classList.contains('groc-chk')) {
         const g = state.groceries.find((x) => x.id === e.target.dataset.grocId);
         if (g) { g.done = e.target.checked; save(); render(); }
       }
+    });
+
+    document.getElementById('meal-add-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.meals.push({
+        id: `m_${Date.now()}`,
+        slot: document.getElementById('meal-slot-in').value.trim(),
+        famIdx: +document.getElementById('meal-fam-in').value || 0,
+        menu: document.getElementById('meal-menu-in').value.trim()
+      });
+      document.getElementById('meal-slot-in').value = '';
+      document.getElementById('meal-menu-in').value = '';
+      save();
+      render();
+      toast('Meal slot added');
     });
 
     document.getElementById('itin-form').addEventListener('submit', (e) => {
